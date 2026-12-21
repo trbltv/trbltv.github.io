@@ -1,0 +1,100 @@
+{
+const $=i=>document.getElementById(i),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const preview=!!window.TRBL_PLAYER;
+channels.push({name:'AFTER DARK'});
+const names=['Main','Pop','Rock','Indie','Country','Retro','R&B','Hip hop','Latin','DJx','Afrobeats','After Dark'],slugs=['main','pop','rock','indie','country','retro','rnb','hip-hop','latin','djx','afrobeats','after-dark'],AD=11;
+videos.forEach(v=>v.key=v.a+' — '+v.s);
+const epoch=Date.UTC(2026,0,1),isLate=()=>new Date().getHours()<5;
+// Shared schedule: everyone on a channel is at the same point in the same song.
+function onAir(ch,now=Date.now()){const l=lineups[ch],T=l.reduce((n,i)=>n+videos[i].duration,0);let r=((Math.floor((now-epoch)/1000)%T)+T)%T;for(let k=0;k<l.length;k++){const v=videos[l[k]];if(r<v.duration)return{v,k,at:r,left:v.duration-r,next:videos[l[(k+1)%l.length]]};r-=v.duration}}
+
+const S={ch:0,k:0,one:null,p:null,muted:true,paused:false,behind:false,played:false,err:0,gen:0,tried:false};
+const I={play:'<path d="M8 5l11 7-11 7z" fill="currentColor"/>',pause:'<path d="M8 5v14M16 5v14"/>',on:'<path d="M4 9v6h4l5 4V5L8 9zM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/>',off:'<path d="M4 9v6h4l5 4V5L8 9zM17 10l4 4M21 10l-4 4"/>',in:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',out:'<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>'};
+// Small icon buttons. The label is read out by screen readers and shown as a tooltip.
+function icon(id,k,label,text){const b=$(id);if(b.dataset.k===k)return;b.dataset.k=k;b.title=label;b.setAttribute('aria-label',label);b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+I[k]+'</svg>'+(text?label:'')}
+const cur=()=>S.one||videos[lineups[S.ch][S.k]],say=t=>$('status').textContent=t;
+const search=q=>`<a class="pill" target="_blank" rel="noopener" href="https://open.spotify.com/search/${encodeURIComponent(q)}">Spotify</a><a class="pill" target="_blank" rel="noopener" href="https://music.apple.com/us/search?term=${encodeURIComponent(q)}">Apple Music</a>`;
+let finds=[];try{finds=JSON.parse(localStorage.getItem('trbl-finds')||'[]')}catch{}
+function toggle(k){finds=finds.includes(k)?finds.filter(x=>x!==k):[k,...finds];try{localStorage.setItem('trbl-finds',JSON.stringify(finds))}catch{}drawFinds();info();history6()}
+function drawFinds(){$('fc').textContent=finds.length;$('copy').hidden=!finds.length;$('flist').innerHTML=finds.map(f=>{const[a,s]=f.split(' — ');return `<div class="li"><div><b>${esc(s||a)}</b><span>${esc(s?a:'Artist')}</span></div><a class="pill" target="_blank" rel="noopener" href="https://open.spotify.com/search/${encodeURIComponent(f.replace(' — ',' '))}">Listen</a><button data-save="${esc(f)}" aria-label="Remove ${esc(f)}">Remove</button></div>`}).join('')||'<p class="sub">Nothing yet. Press Save when something grabs you.</p>'}
+// Night colors come on from midnight to 5am, or whenever someone is on After Dark.
+// The status changes every 20 minutes, with the time of day, or when someone taps it.
+let tap=0;function status(){const late=isLate()||S.ch===AD;document.body.classList.toggle('night',late);document.querySelector('meta[name=theme-color]').content=late?'#0d0726':'#0e0408';const h=new Date().getHours(),l=STATUSES[S.ch===AD||h<5?'late':h<12?'morning':h<17?'afternoon':'evening'],t=l[(Math.floor(Date.now()/12e5)+tap)%l.length];if($('line').textContent!==t)$('line').textContent=t}
+$('tag').onclick=()=>{tap++;status()};
+function info(){const v=cur();status();$('chn').textContent=names[S.ch];$('chan').textContent='TRBL: '+names[S.ch]+(S.one?', featured':'');$('song').textContent=v.s;$('artist').textContent=v.a;$('note').textContent=v.n;const on=finds.includes(v.key);$('save').textContent=on?'Saved':'Save this song';
+  $('deep').innerHTML=v.d.map((n,i)=>`<li><button data-name="${esc(n)}">${esc(n)}<small>${['Close match','Further out','Deep cut'][i]}</small></button></li>`).join('');
+  icon('play',S.paused?'play':'pause',S.paused?'Play':'Pause');icon('snd',S.muted?'off':'on',S.muted?'Turn sound on':'Mute',S.muted);$('snd').classList.toggle('hot',S.muted);$('golive').hidden=!S.one&&!S.behind;
+  document.querySelectorAll('[data-ch]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.ch===S.ch))}
+function load(id,at){S.gen++;S.played=false;S.paused=false;info();S.p?.loadVideoById?.({videoId:id,startSeconds:at});const g=S.gen;setTimeout(()=>{if(g===S.gen&&!S.played&&!S.paused&&S.p?.getPlayerState?.()===5)S.p.playVideo()},1500)}
+function tune(ch,hash=true){S.ch=ch;S.one=null;S.behind=false;S.err=0;const a=onAir(ch);S.k=a.k;load(a.v.id,a.at);history6();if(hash)history.replaceState(null,'','#channel-'+slugs[ch])}
+function advance(){if(S.one)return tune(S.ch);if(S.ch===AD&&!isLate()&&!preview)return tune(0);S.k=(S.k+1)%lineups[S.ch].length;load(cur().id,0);history6()}
+function feature(v,ch){S.ch=ch;S.one=v;S.behind=false;load(v.id,0);history6();up()}
+const up=()=>$('live').scrollIntoView();
+
+// Some phones still refuse, for example in Low Power Mode. Then Play joins the channel live.
+function held(){S.paused=S.held=true;info();say('Press Play to start.')}
+let api;const yt=()=>preview?Promise.resolve(TRBL_PLAYER):window.YT?.Player?Promise.resolve(YT.Player):api||=new Promise((ok,no)=>{const bad=()=>{api=null;no()},t=setTimeout(bad,15000);window.onYouTubeIframeAPIReady=()=>{clearTimeout(t);ok(YT.Player)};const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{clearTimeout(t);bad()};document.head.append(s)});
+function connect(){$('retry').hidden=true;say('Connecting…');yt().then(P=>{const a=onAir(S.ch);new P('player',{host:'https://www.youtube-nocookie.com',width:'100%',height:'100%',videoId:a.v.id,
+  // Browsers only let a video start by itself when it is muted, so the first play is always muted.
+  // controls:0 is YouTube's own setting for hiding its control bar. The player stays clickable and nothing covers it, as its rules require.
+  playerVars:{autoplay:1,...(S.muted?{mute:1}:{}),controls:0,iv_load_policy:3,...(S.cc?{cc_load_policy:1}:{}),playsinline:1,rel:0,origin:location.origin,start:a.at},events:{
+  onReady(e){S.p=e.target;for(const b of['play','snd','cc'])$(b).disabled=false;if(S.muted)S.p.mute();if(S.keep!=null){const t=S.keep;S.keep=null;load(cur().id,t)}else S.one?load(S.one.id,0):tune(S.ch,false);setTimeout(()=>{if(S.p===e.target&&!S.played&&!S.paused&&[-1,2,5].includes(S.p.getPlayerState?.()))held()},4000)},
+  onStateChange(e){if(e.data===1){if(!S.cc)try{S.p.unloadModule?.('captions')}catch{} // YouTube can turn captions on by itself for muted videos
+    S.played=true;S.err=0;S.paused=S.held=false;say(preview?'Preview: animated stand-ins play here. Your own site plays the real videos from YouTube.':'');info()}if(e.data===2){S.paused=true;S.behind=true;info()}if(e.data===0&&S.played){S.played=false;advance()}},
+  onAutoplayBlocked(){if(!S.tried){S.tried=S.muted=true;S.p?.mute();S.p?.playVideo();info()}else held()},
+  onError(){if(++S.err>=lineups[S.ch].length){S.err=0;return say('This channel is unavailable in your browser or region. Try another.')}say('That video is unavailable here. Moving on…');const g=S.gen;setTimeout(()=>g===S.gen&&advance(),1500)}}})}).catch(()=>{say('The video service could not connect.');$('retry').hidden=false})}
+// Captions: YouTube only takes this setting when the player starts, so the player restarts at the same spot.
+try{S.cc=localStorage.getItem('trbl-cc')==='1'}catch{}
+const ccUI=()=>{$('cc').setAttribute('aria-pressed',!!S.cc);$('cc').title=S.cc?'Turn captions off':'Turn captions on'};ccUI();
+$('cc').onclick=()=>{S.cc=!S.cc;try{localStorage.setItem('trbl-cc',S.cc?'1':'0')}catch{}ccUI();for(const b of['play','snd','cc'])$(b).disabled=true;S.gen++;S.keep=S.p.getCurrentTime?.()||0;const p=S.p;S.p=null;p.destroy();connect()};
+$('retry').onclick=connect;$('play').onclick=()=>S.held?(S.held=false,tune(S.ch)):S.paused?S.p.playVideo():S.p.pauseVideo();$('snd').onclick=()=>{S.muted=!S.muted;S.muted?S.p.mute():S.p.unMute();info();if(!preview)say('')};$('golive').onclick=()=>tune(S.ch);$('save').onclick=()=>toggle(cur().key);
+async function copy(b,t){const o=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch{say(t)}setTimeout(()=>b.textContent=o,1600)}
+$('link').onclick=e=>copy(e.target,(preview?'https://trbl.tv/':location.href.split('#')[0])+'#channel-'+slugs[S.ch]);$('copy').onclick=e=>copy(e.target,finds.join('\n'));
+
+$('remote').innerHTML=names.map((n,i)=>`<button data-ch="${i}">${esc(n)}</button>`).join('')+'<button class="hold" id="rand">Surprise me</button>';
+const face={a:'<circle cx="60" cy="60" r="34"/><path d="M60 4v14M60 102v14M4 60h14M102 60h14M20 20l10 10M90 90l10 10M20 100l10-10M90 30l10-10"/>',b:'<path d="M60 104C10 70 8 26 38 24c14 0 22 14 22 14s8-14 22-14c30 2 28 46-22 80zM62 40L50 60l18 8-10 20"/>',c:'<path d="M8 76h104M22 76l10-26h56l10 26v20H22zM36 96v10M84 96v10M34 62h12M74 62h12"/>',d:'<path d="M24 78V46M42 96V24M60 108V12M78 92V30M96 76V46"/>',e:'<rect x="10" y="28" width="100" height="66" rx="16"/><circle cx="40" cy="60" r="12"/><circle cx="80" cy="60" r="12"/><path d="M34 94l8-12h36l8 12"/>',f:'<path d="M84 84A42 42 0 1 1 58 16a34 34 0 0 0 42 48 42 42 0 0 1-16 20z"/><path d="M84 14h20L84 36h20"/>'};
+const NIGHT=['#ff6fc8', '#d9a8ff', '#8fd3ff', '#ff3da0', '#a66bff', '#c9d4ff'];
+const M=[['I need to dance',[8,10],'#ff6f91','a'],['I’m not over it',[6,4],'#ffb3c4','b'],['Windows down',[3,2],'#ffc247','c'],['Turn it up',[2,7],'#ff3d3d','d'],['Take me back',[5],'#ff8a3d','e'],['Can’t sleep',[9,3],'#ffe3c9','f']];
+$('mrow').innerHTML=M.map((m,i)=>`<button class="mood" data-mood="${i}" title="${m[1].map(c=>esc(names[c])).join(' or ')}" style="--c:${m[2]};--n:${NIGHT[i]}"><svg viewBox="0 0 120 120" fill="none" stroke="#1d0209" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${face[m[3]]}</svg>${m[0]}</button>`).join('');
+
+const why={};lineups.slice(1,11).forEach((l,c)=>l.forEach(i=>videos[i].d.forEach((n,lv)=>{(why[n]||={v:videos[i],c:c+1,lv})})));
+let fil=0;function wall(){$('fil').innerHTML=['Mixed',...names.slice(1,11)].map((n,i)=>`<button data-fil="${i}" aria-pressed="${i===fil}">${esc(n)}</button>`).join('');const on=new Set(videos.flatMap(v=>v.a.toLowerCase().split(/, | & /))),all=Object.keys(why).filter(n=>!on.has(n.toLowerCase())),pick=fil?all.filter(n=>why[n].c===fil).slice(0,36):[1,2,3,4,5,6,7,8,9,10].flatMap(c=>all.filter(n=>why[n].c===c).slice(0,3));if(!fil)pick.sort((a,b)=>(a.length*7+a.charCodeAt(1))%11-(b.length*7+b.charCodeAt(1))%11);$('wall').innerHTML=pick.map(n=>`<button data-name="${esc(n)}">${esc(n)}</button>`).join('')}
+
+let sig='';function guide(){const A=names.map((_,i)=>onAir(i)),k=A.map(a=>a.k).join()+isLate();if(k!==sig){sig=k;$('rows').innerHTML=A.map((a,i)=>{const shut=i===AD&&!isLate();return `<button class="g" data-ch="${i}" aria-pressed="${i===S.ch}"><span class="c">${esc(names[i])}</span><span class="s">${shut?'Opens at midnight':esc(a.v.a+' — '+a.v.s)}<span class="bar"${shut?' hidden':''}><i></i></span></span><span class="n">${shut?'Midnight to 5am, your time':'Next: '+esc(a.next.a+' — '+a.next.s)}</span><span class="t"></span></button>`}).join('')}
+  document.querySelectorAll('.g').forEach((r,i)=>{const a=A[i];r.querySelector('i').style.width=a.at/a.v.duration*100+'%';r.querySelector('.t').textContent=i===AD&&!isLate()?'':Math.max(1,Math.round(a.left/60))+' min left'});
+  const d=new Date,m=1440-d.getHours()*60-d.getMinutes();$('adwhen').textContent=isLate()?'You’re in TRBL now. On until 5am.':'Starts in '+(m>=60?Math.floor(m/60)+' hr ':'')+m%60+' min';$('adgo').textContent=isLate()?'Go After Dark':preview?'Sneak a look':'Open the guide'}
+function history6(){$('pch').textContent='TRBL: '+names[S.ch];let t=Date.now(),h='';const shut=S.ch===AD&&!isLate()&&!preview;for(let i=0;i<6&&!shut;i++){const a=onAir(S.ch,t);t-=(a.at+1)*1000;const b=onAir(S.ch,t),st=t-b.at*1000;h+=`<div class="li"><div><b>${esc(b.v.s)}</b><span>${esc(b.v.a)}, ${new Date(st).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}</span></div><button data-save="${esc(b.v.key)}">${finds.includes(b.v.key)?'Saved':'Save'}</button></div>`;t=st+1000}$('past').innerHTML=h}
+const F=['aurora','the-weeknd','foo-fighters','tame-impala','lainey-wilson','michael-jackson','sza','kendrick-lamar','bad-bunny','fred-again'];
+$('post').innerHTML=F.map((s,i)=>{const a=artists.find(x=>x.slug===s);return `<button data-art="${i}"><img src="${s}.jpg" alt="${esc(a.name)}" loading="lazy"><span>${esc(a.name)}<small>Watch ${esc(a.track)}</small></span></button>`}).join('');
+for(const[id,d]of[['pl',-1],['pr',1]])$(id).onclick=()=>$('post').scrollBy({left:d*500,behavior:'smooth'});
+
+const dlg=$('dlg');let res=false;function who(n){const w=why[n];$('dt').textContent=n;$('dn').textContent=w?`Recommended because ${w.v.a} plays on TRBL: ${names[w.c]}. This one’s a ${['close match','step further out','deep cut'][w.lv]}.`:'A TRBL pick.';$('db').innerHTML=search(n)+`<button class="hot" data-save="${esc(n)}">${finds.includes(n)?'Remove from finds':'Save to finds'}</button>`+(w?`<button data-ch="${w.c}">Hear ${esc(w.v.a)}’s channel</button>`:'')+'<button data-x>Close</button>';if(!dlg.open){res=S.p&&!S.paused;if(res)S.p.pauseVideo();dlg.showModal()}}
+dlg.addEventListener('close',()=>{if(res)S.p.playVideo();res=false});dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.ch){const c=+d.ch;if(dlg.open){res=false;dlg.close()}if(c===AD&&!isLate()&&!preview)return $('shows').scrollIntoView();tune(c);if(!b.closest('#remote'))up()}
+  else if(d.save){toggle(d.save);if(dlg.open)who($('dt').textContent)}else if(d.name)who(d.name);else if('x'in d)dlg.close();
+  else if(d.fil){fil=+d.fil;wall();document.querySelector(`[data-fil="${fil}"]`).focus()}
+  else if(d.mood){const o=M[d.mood][1];tune(o[Math.floor(Math.random()*o.length)]);up()}
+  else if(d.art){const a=artists.find(x=>x.slug===F[d.art]);feature(videos.find(v=>v.id===a.video),+d.art)}
+  else if(b.id==='rand'){let c;do c=1+Math.floor(Math.random()*10);while(c===S.ch);tune(c)}
+  else if(b.id==='adgo'){if(isLate()||preview){tune(AD);up()}else $('guide').scrollIntoView()}});
+const st=$('stage');let big=false;const isBig=()=>big||document.fullscreenElement===st;function sync(){st.classList.toggle('big',isBig());document.body.classList.toggle('full',big);icon('full',isBig()?'out':'in',isBig()?'Exit full screen':'Full screen')}
+$('full').onclick=async()=>{if(big){big=false;return sync()}if(document.fullscreenElement)return document.exitFullscreen();try{await st.requestFullscreen()}catch{big=true;sync()}};document.addEventListener('fullscreenchange',sync);
+// "Watch on TV" steps. Opens by itself from a link ending in #tv.
+const tvd=$('tvd'),site=preview?'trbl.tv':location.host+location.pathname.replace(/index\.html$|\/$/g,''),TV={
+iPhone:[['Put your phone and TV on the same Wi-Fi.','Swipe down from the top right corner of your phone.','Tap <b>Screen Mirroring</b>, then pick your TV.','Come back here, tap <b>Go full screen</b> and turn your phone sideways.'],'<b>TV not on the list?</b> It needs AirPlay, so look for AirPlay in your TV’s settings and turn it on. <b>Picture won’t turn?</b> Turn off the rotation lock.'],
+Android:[['Put your phone and TV on the same Wi-Fi.','Swipe down from the top of your phone.','Tap <b>Cast</b>, <b>Screen Cast</b> or <b>Smart View</b>, then pick your TV.','Come back here, tap <b>Go full screen</b> and turn your phone sideways.'],'<b>Can’t find the button?</b> The name changes by phone. Search your settings for “cast”. <b>Picture won’t turn?</b> Turn on auto-rotate.'],
+Mac:[['Put your Mac and TV on the same Wi-Fi.','Click <b>Control Center</b> at the top right of your screen.','Click <b>Screen Mirroring</b>, then pick your TV.','Come back here and click <b>Go full screen</b>.'],'<b>TV not on the list?</b> Turn on AirPlay in your TV’s settings. If your TV has Chromecast instead, use the PC steps in Chrome. <b>No sound on the TV?</b> Open Control Center, click Sound and pick your TV.'],
+PC:[['Open this page in <b>Chrome</b>, on the same Wi-Fi as your TV.','Click the three dots at the top right.','Choose <b>Cast, save, and share</b>, then <b>Cast</b>, and pick your TV.','Click <b>Go full screen</b> here.'],'<b>TV not on the list?</b> It needs Chromecast or Google Cast. An HDMI cable from your computer to your TV works too.'],
+'TV browser':[['Open the web browser on your TV.','Go to <b>'+esc(site)+'</b>','Pick a channel and select <b>Go full screen</b>.'],'<b>No browser on your TV?</b> Use your phone or computer instead.']};
+let tvr=false,tvlive=false;function tvtab(k){$('tvt').innerHTML=Object.keys(TV).map(n=>`<button data-tv="${n}" aria-pressed="${n===k}">${n}</button>`).join('');$('tvs').innerHTML=TV[k][0].map(t=>`<li><span>${t}</span></li>`).join('');$('tvp').innerHTML=TV[k][1]}
+function tvopen(){const u=navigator.userAgent;tvtab(/TV|Tizen|Web0S|AFT/.test(u)?'TV browser':/iPhone|iPad|iPod/.test(u)||/Mac/.test(u)&&navigator.maxTouchPoints>1?'iPhone':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':'PC');tvr=S.p&&!S.paused;tvlive=!S.one&&!S.behind;if(tvr)S.p.pauseVideo();tvd.showModal()}
+$('tv').onclick=tvopen;$('tvx').onclick=()=>tvd.close();$('tvt').onclick=e=>{const k=e.target.dataset.tv;if(k){tvtab(k);$('tvt').querySelector('[aria-pressed=true]').focus()}};
+$('tvgo').onclick=()=>{tvd.close();if(!isBig())$('full').click()};tvd.addEventListener('click',e=>{if(e.target===tvd)tvd.close()});tvd.addEventListener('close',()=>{if(tvr)tvlive?tune(S.ch,false):S.p.playVideo();tvr=false;if(location.hash==='#tv')history.replaceState(null,'','#channel-'+slugs[S.ch])});
+// Channel up and down. After Dark is skipped until midnight.
+function step(d){const n=isLate()||preview?12:11;tune((S.ch+d+n)%n)}
+$('chu').onclick=()=>step(1);$('chd').onclick=()=>step(-1);
+document.addEventListener('keydown',e=>{if(dlg.open||tvd.open)return;if(e.key==='Escape'&&big){big=false;return sync()}if(!(isBig()||$('remote').contains(document.activeElement)))return;const d={ArrowUp:-1,ArrowLeft:-1,ArrowDown:1,ArrowRight:1}[e.key];if(!d)return;e.preventDefault();step(d);$('remote').querySelector(`[data-ch="${S.ch}"]`).focus()});
+function route(first){if(location.hash==='#tv'){if(!tvd.open)tvopen();return}const c=slugs.indexOf(location.hash.replace('#channel-',''));if(c<0||c===AD&&!isLate()&&!preview)return;first?S.ch=c:tune(c,false)}
+addEventListener('hashchange',()=>route());icon('full','in','Full screen');route(true);S.k=onAir(S.ch).k;wall();drawFinds();guide();info();history6();setInterval(()=>{guide();status()},5000);connect();
+}

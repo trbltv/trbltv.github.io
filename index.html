@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TRBL.TV</title>
+<meta name="claude:search" content="TRBL.TV, a live music television website built for music discovery. People tune in to genre channels on a shared schedule, pick a mood, see three lesser-known artists to try after each song, look up what just played, save finds to a list, and browse a TV guide with a midnight block. Near-black with red and hot pink, pill-shaped buttons and round shapes. Similar to a music video TV network.">
+<meta name="description" content="Live music television that leads you to your next favorite artist."><meta name="theme-color" content="#0e0408"><link rel="icon" href="icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&family=Unbounded:wght@600;800&family=VT323&display=swap">
+<style>
+:root{color-scheme:dark;--on:#1d0209;--glow:#6d0a2a;--mid:#5c0d27;--mid2:#3a0e1d;--dk:#5a0620;--dk2:#38040f;--dk3:#2a030c;--onsoft:#3d0414;--onsoft2:#4a0618;--tint:#ffb27a;--amber:#ffc247;--card3:#ff8a3d;--taghov:#2a0e10;--bg:#0e0408;--ink:#fff1f4;--soft:#d9a9b6;--red:#ff1f5a;--pink:#ff9a5c;--deep:#3a0716;--card:#200911;--g:linear-gradient(100deg,#ff1f5a,#ff5a36 52%,#ffc247)}
+body.night{--bg:#0d0726;--ink:#f5f0ff;--soft:#b9addf;--red:#ff2fb0;--pink:#d59bff;--deep:#1f0f4d;--card:#1a1040;--g:linear-gradient(100deg,#ff4fbd,#a66bff 52%,#4fb0ff);--on:#0d0726;--glow:#4a1c9e;--mid:#3b1f80;--mid2:#2a1762;--dk:#26105f;--dk2:#170a3d;--dk3:#0f0629;--onsoft:#1c0d45;--onsoft2:#1c0d45;--tint:#d9b3ff;--amber:#8fd3ff;--card3:#a66bff;--taghov:#1c1450;background-image:repeating-linear-gradient(0deg,#ffffff0a 0 1px,transparent 1px 4px)}.night .mood,.night .mood:hover{background:var(--n)}.night .lday,body .lnight{display:none}body.night .lnight{display:block}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,"Arial Rounded MT Bold",Figtree,sans-serif;font-weight:800;line-height:1.1;margin:0;letter-spacing:-.02em}
+h2{font-size:clamp(28px,4.4vw,52px)}p{margin:0}a{color:inherit}img{max-width:100%}
+.w{max-width:1280px;margin:auto;padding-inline:max(16px,4vw)}.sec{padding-block:clamp(40px,6vw,84px)}.sub{color:var(--soft);max-width:58ch;margin-top:12px}
+button,.pill{font:inherit;font-weight:700;color:inherit;border:0;border-radius:99px;min-height:46px;padding:0 20px;background:#ffffff14;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;transition:background .15s,transform .15s}
+button,.pill{touch-action:manipulation}button:hover,.pill:hover{background:#ffffff2b}button:active{transform:scale(.96)}.hot,.hot:hover{background:var(--g);color:var(--on)}
+[aria-pressed=true].hold{background:var(--ink);color:var(--on)}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{position:sticky;top:0;z-index:5;padding-block:10px;background:color-mix(in srgb,var(--bg) 93%,transparent)}header .w{display:flex;align-items:center;gap:8px}
+header img{height:58px;width:auto;vertical-align:top}header a.pill{background:none;padding:0 15px}header a.pill:hover{background:#ffffff1c}header #fc{background:var(--g);color:var(--on);border-radius:99px;padding:0 9px;font-size:14px}
+@media(max-width:620px){header a.pill{padding:0 9px;font-size:15px}header img{height:46px}.opt{display:none!important}}
+</style>
+<header><div class="w"><a href="#live" aria-label="TRBL TV home" style="margin-right:auto"><img class="lday" src="trbl-tv-logo.svg" alt="TRBL TV"><img class="lnight" src="trbl-tv-logo-night.svg" alt="TRBL TV"></a><a class="pill" href="#moods">Moods</a><a class="pill" href="#guide">Guide</a><a class="pill opt" href="#names">New names</a><a class="pill" href="#finds">Finds <span id="fc">0</span></a></div></header>
+
+<style>
+#live{position:relative;padding-block:8px 34px}#live::before{content:"";position:absolute;inset:-60px 0 0;background:radial-gradient(ellipse 60% 70% at 35% 35%,var(--glow),transparent)}
+.top{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:22px;align-items:stretch}
+.tv{background:var(--bg);background:linear-gradient(var(--bg),var(--bg)) padding-box,var(--g) border-box;border:9px solid transparent;border-radius:54px;padding:12px}
+.tv>div{background:linear-gradient(var(--bg),var(--bg)) padding-box,var(--g) border-box;border:6px solid transparent;border-radius:34px;padding:20px;height:100%;display:flex;flex-direction:column;justify-content:center}
+#screen{position:relative;aspect-ratio:16/9;min-height:200px;background:#000}#screen iframe,#screen canvas,#player{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.ctl{align-items:center}@media(max-width:620px){.ctl{gap:6px}.ctl button{padding:0 14px}.ctl .ic{min-width:42px;padding:0 9px}}#cc{font-size:15px;letter-spacing:.03em}#cc[aria-pressed=true]{background:var(--ink);color:var(--on)}.ic{min-width:46px;padding:0 12px}.ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#tag:hover{background:var(--taghov)}#tag{min-height:42px;position:relative;display:inline-flex;align-items:center;gap:10px;font:24px/1 VT323,"Courier New",monospace;letter-spacing:.02em;color:var(--amber);background:color-mix(in srgb,var(--bg) 69%,transparent);border:2px solid color-mix(in srgb,var(--amber) 35%,transparent);border-radius:99px;padding:8px 18px 9px;margin:4px 0 16px}
+#tag i{width:9px;height:9px;border-radius:50%;background:var(--amber);animation:p 1.6s infinite}#tag b{font-weight:400;color:var(--pink)}#tag span::after{content:"";display:inline-block;width:.5em;height:.8em;margin-left:5px;vertical-align:-.08em;background:var(--amber);animation:blink 1.1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
+.now{background:var(--card);border-radius:44px;padding:26px 24px;display:flex;flex-direction:column}
+.now .ch{display:flex;gap:10px;align-items:center;font-weight:700;color:var(--pink)}.dot{width:10px;height:10px;border-radius:50%;background:var(--red);animation:p 1.6s infinite}@keyframes p{50%{opacity:.25}}
+h1{font-size:clamp(24px,2.5vw,33px);margin:14px 0 4px;overflow-wrap:anywhere}#artist{font-size:19px;font-weight:600}#note{color:var(--soft);margin:12px 0 18px}
+.now h3{font-size:16px;letter-spacing:0;margin-top:auto}.deep{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.deep button{width:100%;justify-content:space-between;min-height:52px;text-align:left}.deep small{font-weight:600;font-size:14px;color:var(--soft)}
+.deep li:nth-child(2) button{background:var(--mid)}.deep li:nth-child(3) button{background:var(--g);color:var(--on)}.deep li:nth-child(3) small{color:var(--onsoft2)}
+#remote{position:relative;display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}#remote [aria-pressed=true]{background:var(--g);color:var(--on)}
+#status{position:relative;color:var(--soft);font-size:15px;margin-top:12px}#status:empty{display:none}
+@media(max-width:980px){.top{grid-template-columns:minmax(0,1fr)}}@media(max-width:620px){.tv{border-width:6px;border-radius:38px;padding:7px}.tv>div{border-width:4px;border-radius:26px;padding:12px}.now{border-radius:34px}}
+body.full{overflow:hidden}#stage.big{position:fixed;inset:0;z-index:20;background:var(--bg);padding:16px;overflow:auto}#stage.big .tv{border-radius:40px}#stage.big .w{max-width:none;padding:0}#stage.big .top{grid-template-columns:minmax(0,1fr) 330px}#stage.big #screen{max-height:calc(100dvh - 270px)}
+@media(max-width:980px){#stage.big .top{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main><section id="live"><div class="w"><button id="tag" title="Change status"><i></i><b>Status:</b><span id="line">Turn up the TRBL.</span></button></div><div id="stage"><div class="w"><div class="top">
+<div class="tv"><div><div id="screen"><div id="player"></div></div>
+<div class="ctl"><div id="chr" role="group" aria-label="Change channel"><button id="chu" aria-label="Next channel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button><span id="chn" aria-live="polite"></span><button id="chd" aria-label="Previous channel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div><button id="play" class="ic" disabled></button><button id="snd" class="ic" disabled></button><button id="cc" class="ic" aria-label="Captions" aria-pressed="false" disabled>CC</button><button class="hot" id="golive" hidden>Back to live</button><button id="retry" hidden>Reconnect</button><button id="link" style="margin-left:auto" title="Copy a link to this channel">Share</button><button id="full" class="ic"></button></div></div></div>
+<div class="now" aria-live="polite"><div class="ch"><i class="dot"></i><span id="chan"></span></div><h1 id="song"></h1><p id="artist"></p><p id="note"></p><div class="act"><button class="hot" id="save">Save this song</button><button id="tv">Watch on TV</button></div><h3>Like it? Go deeper</h3><ol class="deep" id="deep"></ol></div>
+</div><nav id="remote" aria-label="Channels"></nav><p id="status" role="status"></p></div></div></section>
+
+<style>
+#moods .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:24px 40px;align-items:center}#moods h2{font-size:clamp(26px,3vw,38px)}
+#moods .row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.mood{flex-direction:column;border-radius:999px;aspect-ratio:1/1.6;padding:12px 6px;font-size:15px;line-height:1.15;color:var(--on);gap:8px;justify-content:center;background:var(--c)}
+.mood:hover{background:var(--c);transform:translateY(-5px)}.mood svg{width:46px;height:46px}
+@media(max-width:980px){#moods .w{grid-template-columns:minmax(0,1fr)}#moods .row{max-width:680px}}@media(max-width:560px){#moods .row{grid-template-columns:repeat(3,minmax(0,1fr))}.mood{aspect-ratio:1/1.35}}
+@media(max-width:560px){#tag{font-size:19px;letter-spacing:0;gap:7px;padding:7px 13px 8px}}#tag{max-width:100%}#tag>*{flex:none}#tag #line{flex:0 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+</style>
+<section id="moods" class="sec"><div class="w"><div><h2>What kind of trouble are you in?</h2><p class="sub">Don’t know what to play? Good. Pick a feeling and we’ll put you on a channel.</p></div><div class="row" id="mrow"></div></div></section>
+
+<style>
+#names{background:var(--g);color:var(--on);border-radius:clamp(36px,6vw,80px);margin-inline:max(8px,1vw)}#names .sub{color:var(--onsoft);font-weight:600}
+#fil{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 30px}#fil button{background:color-mix(in srgb,var(--on) 9%,transparent)}#fil [aria-pressed=true]{background:var(--on);color:#fff}
+#wall{display:flex;flex-wrap:wrap;gap:10px 12px}#wall button{background:none;border:3px solid var(--on);font-family:Unbounded,Figtree,sans-serif;font-weight:800;font-size:clamp(17px,2.3vw,30px);min-height:0;padding:10px 24px;line-height:1.2}
+#wall button:hover,#wall button:nth-child(5n+2){background:var(--on);color:var(--tint)}#wall button:nth-child(7n+4){background:#fff1f4;color:var(--on)}#wall button:nth-child(7n+4):hover{background:var(--on);color:var(--tint)}
+</style>
+<section id="names" class="sec"><div class="w"><h2>Names you should know by Friday</h2><p class="sub">Every one connects to something on our channels. Press a name to find out why it’s here and where to listen.</p><div id="fil"></div><div id="wall"></div></div></section>
+
+<style>
+.g{display:grid;grid-template-columns:150px minmax(0,1.3fr) minmax(0,1fr) auto;gap:20px;width:100%;border-radius:99px;padding:12px 26px 12px 14px;text-align:left;background:var(--card);min-height:70px;margin-top:10px;font-weight:600}
+.g>*{align-self:center}.g:hover{background:var(--mid2)}.g[aria-pressed=true]{background:var(--glow)}.g .c{background:var(--g);color:var(--on);border-radius:99px;padding:9px 16px;text-align:center;font-weight:800}
+.g .n{font-weight:400;color:var(--soft);font-size:15px}.bar{display:block;height:6px;border-radius:9px;background:#ffffff24;margin-top:7px;overflow:hidden}.bar i{display:block;height:100%;background:var(--g);border-radius:9px}.g .t{color:var(--pink);font-size:15px}
+@media(max-width:760px){.g{grid-template-columns:minmax(0,1fr) auto;border-radius:34px;padding:16px 18px;gap:10px 14px}.g .c{justify-self:start}.g .s,.g .n{grid-column:1/-1}.g .t{grid-row:1;grid-column:2}}
+</style>
+<section id="guide" class="sec"><div class="w"><h2>On right now</h2><p class="sub">Everyone on a channel sees the same song at the same time. Jump in anywhere.</p><div id="rows"></div></div></section>
+
+<style>
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}.box{background:var(--card);border-radius:44px;padding:clamp(22px,3vw,40px)}.box h2{font-size:clamp(24px,2.8vw,36px)}.box .sub{font-size:16px}
+.li{display:flex;align-items:center;gap:12px;padding:10px 0}.li+.li{border-top:1px solid #ffffff17}.li>div{flex:1}.li b{display:block;line-height:1.3}.li span{color:var(--soft);font-size:15px}.li button,.li a{min-height:44px;padding:0 15px;font-size:15px}
+#past,#flist{margin-top:18px}@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="w two" style="padding-bottom:60px"><div class="box"><h2>What was that song?</h2><p class="sub">The last six on <span id="pch"></span>. No more losing it.</p><div id="past"></div></div>
+<div class="box" id="finds"><h2>Your finds</h2><p class="sub">Songs and artists you saved, ready to take to your music app.</p><div id="flist"></div><button id="copy" style="margin-top:16px" hidden>Copy my list</button></div></section>
+
+<style>
+#shows .sg{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;margin-top:30px}.show{border-radius:54px;padding:clamp(24px,3.4vw,46px);position:relative;overflow:hidden;min-height:250px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end}
+.show h3{font-size:clamp(26px,3.4vw,44px)}.show p{margin:10px 0 18px;max-width:42ch}.show .when{margin:0;font-weight:800}
+.dark{grid-row:span 2;background:var(--dk);min-height:460px}.dark svg{position:absolute;inset:0;width:100%;height:100%}.dark>*:not(svg){position:relative}.s2{background:var(--ink);color:var(--on)}.s3{background:var(--card3);color:var(--on)}
+@media(max-width:820px){#shows .sg{grid-template-columns:minmax(0,1fr)}.show{border-radius:40px}.dark{min-height:480px}}
+</style>
+<section id="shows"><div class="w"><h2>Not a playlist. A network.</h2><p class="sub">And after midnight, it’s a different one.</p><div class="sg">
+<article class="show dark"><svg viewBox="0 0 1200 460" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><circle cx="1058" cy="84" r="52" fill="var(--amber)"/><circle cx="1081" cy="71" r="46" fill="var(--dk)"/><g transform="translate(0 -64)"><g fill="var(--dk2)"><rect x="-10" y="210" width="110" height="400" rx="24"/><rect x="112" y="150" width="84" height="400" rx="24"/><rect x="208" y="240" width="120" height="400" rx="24"/><rect x="340" y="190" width="96" height="400" rx="24"/><rect x="448" y="250" width="110" height="400" rx="24"/><rect x="570" y="130" width="92" height="400" rx="24"/><rect x="674" y="215" width="118" height="400" rx="24"/><rect x="804" y="170" width="90" height="400" rx="24"/><rect x="906" y="100" width="80" height="400" rx="24"/><rect x="998" y="205" width="96" height="400" rx="24"/><rect x="1106" y="150" width="110" height="400" rx="24"/></g><g fill="var(--red)"><rect x="134" y="180" width="40" height="15" rx="7.5"/><rect x="362" y="218" width="46" height="15" rx="7.5"/><rect x="592" y="160" width="46" height="15" rx="7.5"/><rect x="592" y="190" width="30" height="15" rx="7.5"/><rect x="700" y="244" width="36" height="15" rx="7.5"/><rect x="826" y="198" width="40" height="15" rx="7.5"/><rect x="928" y="130" width="38" height="15" rx="7.5"/><rect x="1020" y="232" width="44" height="15" rx="7.5"/><rect x="1128" y="180" width="50" height="15" rx="7.5"/></g><rect x="0" y="276" width="1200" height="260" fill="var(--dk3)"/></g></svg>
+<p class="when" id="adwhen"></p><h3>After Dark</h3><p>Midnight to 5am, your time. The videos that belong to late night: slower, bolder, closer to the edge.</p><button class="hot" id="adgo"></button></article>
+</div></div></section>
+
+<style>
+#post{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px max(16px,4vw,calc((100vw - 1280px)/2 + 4vw)) 20px;margin-top:24px}
+#post button{flex:0 0 230px;scroll-snap-align:center;flex-direction:column;align-items:stretch;background:none;padding:0;border-radius:40px;text-align:left;gap:12px}#post img{width:230px;height:310px;object-fit:cover;object-position:center 25%;border-radius:115px;display:block}#post button:hover img{outline:6px solid var(--red)}#post span{text-align:center;line-height:1.35}#post small{display:block;color:var(--soft);font-weight:400;font-size:15px}
+.hd{display:flex;gap:10px;align-items:end;flex-wrap:wrap}.hd h2{margin-right:auto}details{color:var(--soft);font-size:14px}summary{cursor:pointer;min-height:44px;line-height:44px}.photo-credit-list p{margin:6px 0}
+footer{padding-block:34px 44px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}footer img{height:84px}footer p{color:var(--soft)}
+dialog{background:var(--card);color:var(--ink);border:6px solid var(--red);border-radius:48px;width:min(560px,92vw);padding:34px}dialog::backdrop{background:color-mix(in srgb,var(--bg) 85%,transparent)}dialog h2{font-size:32px;margin-bottom:10px}.ctl a.pill{min-height:46px}
+</style>
+<section class="sec" id="artists"><div class="w hd"><h2>Start with someone you know</h2><button id="pl" aria-label="Previous artists">Back</button><button id="pr" aria-label="More artists">More</button></div><div id="post" tabindex="0" aria-label="Featured artists"></div><div class="w"><details><summary>Artist photo credits</summary><div class="photo-credit-list"><p><a href="https://commons.wikimedia.org/wiki/File:AURORA,_Ravnedalen_Live_festival,_Kristiansand,_Norway_(53867200364)_(cropped).jpg" target="_blank" rel="noopener">Aurora</a> · Birgit Fostervold · <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener">CC BY-SA 2.0</a></p><p><a href="https://commons.wikimedia.org/wiki/File:The_Weeknd_Portrait_by_Brian_Ziff.jpg" target="_blank" rel="noopener">The Weeknd</a> · Brian Ziff · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></p><p><a href="https://commons.wikimedia.org/wiki/File:Glasto2023.jpg" target="_blank" rel="noopener">Foo Fighters</a> · Raph_PH · <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener">CC BY 2.0</a></p><p><a href="https://commons.wikimedia.org/wiki/File:Tame_Impala_at_Flow_Festival_Helsinki_Aug_10_2019_-24.jpg" target="_blank" rel="noopener">Tame Impala</a> · Raph_PH · <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener">CC BY 2.0</a></p><p><a href="https://commons.wikimedia.org/wiki/File:Lainey_Wilson_2024.jpg" target="_blank" rel="noopener">Lainey Wilson</a> · Helloburton · <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener">CC BY 4.0</a></p><p><a href="https://commons.wikimedia.org/wiki/File:Michael_Jackson_1983_(3x4_cropped)_(contrast).jpg" target="_blank" rel="noopener">Michael Jackson</a> · Matthew Rolston; Distributed by Epic Records · Public domain</p><p><a href="https://commons.wikimedia.org/wiki/File:KendrickSZASPurs230725-19_-_54683179509_(cropped)_(cropped).jpg" target="_blank" rel="noopener">SZA</a> · Raph_PH · <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener">CC BY 4.0</a></p><p><a href="https://commons.wikimedia.org/wiki/File:KendrickSZASPurs230725-144_(cropped)_desaturated.jpg" target="_blank" rel="noopener">Kendrick Lamar</a> · Raph_PH · <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener">CC BY 4.0</a></p><p><a href="https://commons.wikimedia.org/wiki/File:Bad_Bunny_2019_by_Glenn_Francis_(cropped).jpg" target="_blank" rel="noopener">Bad Bunny</a> · Toglenn · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></p><p><a href="https://commons.wikimedia.org/wiki/File:FredAgainCPBowl100825-21_(cropped).jpg" target="_blank" rel="noopener">Fred again..</a> · Raph_PH · <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener">CC BY 4.0</a></p><p>Photos cropped to a rounded shape. Original images and licenses linked above.</p></div></details></div></section></main>
+<footer class="w"><img class="lday" src="trbl-tv-logo.svg" alt="TRBL TV"><img class="lnight" src="trbl-tv-logo-night.svg" alt="TRBL TV"><p>Say it like trouble. Hear it like treble.</p></footer>
+<dialog id="dlg"><h2 id="dt"></h2><p id="dn"></p><div class="ctl" id="db"></div></dialog>
+<style>
+#stage.big #tv{display:none}@media(max-width:380px){.act{gap:6px}.act button{padding:0 12px!important;font-size:15px}}.act{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}@media(max-width:620px){.act button{padding:0 16px}}
+#tvd{overflow:auto;max-height:92dvh}#tvd .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}#tvd .tabs [aria-pressed=true]{background:var(--ink);color:var(--on)}
+#tvd ol{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:14px;font-size:18px;line-height:1.4}#tvd li{counter-increment:s;display:grid;grid-template-columns:38px 1fr;gap:14px;align-items:center}
+#tvd li::before{content:counter(s);width:38px;height:38px;border-radius:50%;background:var(--g);color:var(--on);font-weight:800;display:grid;place-items:center}
+#tvd .tip{color:var(--soft);font-size:16px;margin:20px 0}#tvd .tip b{color:var(--ink)}
+@media(max-width:620px){#tvd{padding:24px 20px;border-radius:38px}#tvd h2{font-size:26px}#tvd .tabs button{padding:0 14px;min-height:44px}#tvd ol{font-size:17px;gap:10px}#tvd .tip{font-size:15px;margin:14px 0}#tvd .tabs{margin:14px 0}}
+@media(max-width:620px) and (orientation:portrait){#snd.hot{flex:1 0 100%;order:-1}}
+#chr{display:none}
+/* Phone turned sideways in full screen: the video fills the height, buttons sit beside it. */
+@media(orientation:landscape) and (max-height:520px){#stage.big{padding:0;overflow:hidden}#stage.big .now,#stage.big #remote,#stage.big #status{display:none}#stage.big .top{display:block}#stage.big .tv,#stage.big .tv>div{border:0;border-radius:0;padding:0;background:none}
+#stage.big .tv>div{flex-direction:row;align-items:center;gap:8px;height:100dvh}#stage.big #screen{flex:none;min-height:0;max-height:none;width:min(calc(100vw - 72px),calc(100dvh*16/9))}
+#stage.big .ctl{flex-direction:column;flex-wrap:nowrap;width:60px;margin:0;gap:8px}#stage.big .ctl button{width:52px;min-width:0;padding:0;font-size:12px;line-height:1.1}#stage.big #snd{font-size:0}#stage.big #link{display:none}
+#stage.big .ctl{--b:40px;gap:6px}#stage.big .ctl button{min-height:var(--b);height:var(--b);flex:none}#stage.big #play{order:-3}#stage.big #snd{order:-2}#stage.big #chr{order:-1;display:flex;flex-direction:column;align-items:center;flex:none;width:60px;border-radius:30px;background:#ffffff14}#stage.big #chr button{width:60px;background:none}#chr svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}#chn{font-size:11px;font-weight:800;line-height:16px;white-space:nowrap;color:var(--amber)}}
+@media(orientation:landscape) and (max-height:345px){#stage.big .ctl{--b:36px;gap:5px}}
+</style>
+<dialog id="tvd" aria-labelledby="tvh"><h2 id="tvh">Watch on your TV</h2><p class="sub" style="margin:0">What are you watching on now?</p><div class="tabs" id="tvt"></div><ol id="tvs"></ol><p class="tip" id="tvp"></p><div class="ctl"><button class="hot" id="tvgo">Go full screen</button><button id="tvx">Close</button></div></dialog>
+<script>const channels=[{"name": "MAIN", "desc": "The best of every frequency, in one place.", "genre": "ALL GENRES", "color": "#328df0"}, {"name": "POP", "desc": "Big hooks. Bright lights. Pop on repeat.", "genre": "POP", "color": "#17c7d4"}, {"name": "ROCK", "desc": "Turn it up. Anthems, riffs, and raw energy.", "genre": "ROCK", "color": "#4886c9"}, {"name": "INDIE", "desc": "Underground sounds. Your next obsession.", "genre": "INDIE / ALTERNATIVE", "color": "#47cdb5"}, {"name": "COUNTRY", "desc": "Big stories. Country favorites and new discoveries.", "genre": "COUNTRY", "color": "#739f76"}, {"name": "RETRO", "desc": "Classic videos. Timeless favorites.", "genre": "80s / 90s / 2000s", "color": "#76cda7"}, {"name": "R&B", "desc": "Soulful voices and late-night grooves.", "genre": "R&B / SOUL", "color": "#2faaa8"}, {"name": "HIP HOP", "desc": "Bars, beats, and culture in motion.", "genre": "HIP HOP", "color": "#70dcb1"}, {"name": "LATIN", "desc": "Reggaeton, Latin pop, and nonstop rhythm.", "genre": "LATIN", "color": "#9cde9a"}, {"name": "DJx", "desc": "Full-length DJ sets, live sessions, and mixes.", "genre": "DJ SETS / MIXES", "color": "#337c9e"}];
+const artists=[{name:'Aurora',slug:'aurora',genre:'Art Pop',channel:0,track:'Runaway',video:'d_HlPboLRL8'},{name:'Glass Animals',slug:'glass-animals',genre:'Psychedelic Pop',channel:0,track:'Heat Waves',video:'mRD0-GxqHVo'},{name:'Disclosure',slug:'disclosure',genre:'Electronic',channel:0,track:'Latch ft. Sam Smith',video:'93ASUImTedo'},{name:'Tame Impala',slug:'tame-impala',genre:'Psych Rock',video:'pFptt7Cargc',channel:3,track:'Let It Happen'},{name:'The Weeknd',slug:'the-weeknd',genre:'Pop / R&B',video:'fHI8X4OXluQ',channel:1,track:'Blinding Lights'},{name:'Lainey Wilson',slug:'lainey-wilson',genre:'Country',video:'rNReepITjN0',channel:4,track:'Heart Like A Truck'},
+{name:'Foo Fighters',slug:'foo-fighters',genre:'Rock',video:'eBG7P-K-r1Y',channel:2,track:'Everlong'},
+{name:'Michael Jackson',slug:'michael-jackson',genre:'Pop / R&B',video:'Zi_XLOBDo_Y',channel:5,track:'Billie Jean'},
+{name:'SZA',slug:'sza',genre:'R&B',video:'LDY_XyxBu8A',channel:6,track:'Snooze'},
+{name:'Kendrick Lamar',slug:'kendrick-lamar',genre:'Hip hop',video:'H58vbez_m4E',channel:7,track:'Not Like Us'},
+{name:'Bad Bunny',slug:'bad-bunny',genre:'Latin',video:'Cr8K88UcO0s',channel:8,track:'Tití Me Preguntó'},
+{name:'Fred again..',slug:'fred-again',genre:'DJ sets',video:'c0-hvjV2A5Y',channel:9,track:'Boiler Room: London'}];
+</script><script src="videos.js?v=20261221192237"></script><script src="statuses.js?v=20261221192237"></script><script src="app.js?v=20261221192237"></script></body></html>
