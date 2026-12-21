@@ -6,13 +6,24 @@ const names=['Main','Pop','Rock','Indie','Country','Retro','R&B','Hip hop','Lati
 videos.forEach(v=>v.key=v.a+' — '+v.s);
 const epoch=Date.UTC(2026,0,1),isLate=()=>new Date().getHours()<5;
 // Shared schedule: everyone on a channel is at the same point in the same song.
-function onAir(ch,now=Date.now()){const l=lineups[ch],T=l.reduce((n,i)=>n+videos[i].duration,0);let r=((Math.floor((now-epoch)/1000)%T)+T)%T;for(let k=0;k<l.length;k++){const v=videos[l[k]];if(r<v.duration)return{v,k,at:r,left:v.duration-r,next:videos[l[(k+1)%l.length]]};r-=v.duration}}
+// Each time a channel's playlist comes around again it is reshuffled. The shuffle is
+// worked out from the channel and loop number, so every viewer still sees the same thing.
+const artistsOf=i=>videos[i].a.toLowerCase().split(/, | & | and | x /),clash=(i,j)=>artistsOf(i).some(n=>artistsOf(j).includes(n));
+const loops={};function base(ch,c){const key=ch+':'+c;if(loops[key])return loops[key];let best=null,bad=1e9;for(let t=0;t<8&&bad;t++){const o=build(ch,c,t),b=o.reduce((n,v,i)=>n+(i&&clash(v,o[i-1])?1:0),0);if(b<bad){bad=b;best=o}}if(Object.keys(loops).length>80)for(const k in loops)delete loops[k];return loops[key]=best}
+function build(ch,c,t){let x=(Math.imul(ch+1,2654435761)^Math.imul(c,40503)^Math.imul(t,97))>>>0;const rnd=()=>{x=(x+0x6D2B79F5)>>>0;let t=Math.imul(x^x>>>15,x|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296};
+  const pool=lineups[ch].slice();for(let i=pool.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+  // spread artists out: try to keep the last two videos clear of the same artist
+  const out=[];while(pool.length){let n=-1;for(const g of[2,1,0]){n=pool.findIndex(v=>!out.slice(-g||out.length).some(w=>g&&clash(v,w)));if(n>=0)break}out.push(pool.splice(n,1)[0])}
+  return out}
+// The first video of a loop also steers clear of the last one before it. Only the start moves, so each loop still ends the same way.
+function order(ch,c){const l=base(ch,c).slice(),p=base(ch,c-1).at(-1);if(l.length>1&&clash(l[0],p)){const k=l.findIndex((v,n)=>n>0&&(n<l.length-1||l.length<4)&&!clash(v,p)&&!clash(v,l[1])&&!clash(l[0],l[n-1]===l[0]?l[1]:l[n-1])&&(n+1>=l.length||!clash(l[0],l[n+1])));if(k>0)[l[0],l[k]]=[l[k],l[0]]}return l}
+function onAir(ch,now=Date.now()){const T=lineups[ch].reduce((n,i)=>n+videos[i].duration,0),t=Math.floor((now-epoch)/1000),c=Math.floor(t/T);let r=t-c*T;const l=order(ch,c);for(let k=0;k<l.length;k++){const v=videos[l[k]];if(r<v.duration)return{v,k,c,l,at:r,left:v.duration-r,next:videos[k+1<l.length?l[k+1]:order(ch,c+1)[0]]};r-=v.duration}}
 
 const S={ch:0,k:0,one:null,p:null,muted:true,paused:false,behind:false,played:false,err:0,gen:0,tried:false};
 const I={play:'<path d="M8 5l11 7-11 7z" fill="currentColor"/>',pause:'<path d="M8 5v14M16 5v14"/>',on:'<path d="M4 9v6h4l5 4V5L8 9zM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/>',off:'<path d="M4 9v6h4l5 4V5L8 9zM17 10l4 4M21 10l-4 4"/>',in:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',out:'<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>'};
 // Small icon buttons. The label is read out by screen readers and shown as a tooltip.
 function icon(id,k,label,text){const b=$(id);if(b.dataset.k===k)return;b.dataset.k=k;b.title=label;b.setAttribute('aria-label',label);b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+I[k]+'</svg>'+(text?label:'')}
-const cur=()=>S.one||videos[lineups[S.ch][S.k]],say=t=>$('status').textContent=t;
+const cur=()=>S.one||videos[S.l[S.k]],say=t=>$('status').textContent=t;
 const search=q=>`<a class="pill" target="_blank" rel="noopener" href="https://open.spotify.com/search/${encodeURIComponent(q)}">Spotify</a><a class="pill" target="_blank" rel="noopener" href="https://music.apple.com/us/search?term=${encodeURIComponent(q)}">Apple Music</a>`;
 let finds=[];try{finds=JSON.parse(localStorage.getItem('trbl-finds')||'[]')}catch{}
 function toggle(k){finds=finds.includes(k)?finds.filter(x=>x!==k):[k,...finds];try{localStorage.setItem('trbl-finds',JSON.stringify(finds))}catch{}drawFinds();info();history6()}
@@ -26,8 +37,8 @@ function info(){const v=cur();status();$('chn').textContent=names[S.ch];$('chan'
   icon('play',S.paused?'play':'pause',S.paused?'Play':'Pause');icon('snd',S.muted?'off':'on',S.muted?'Turn sound on':'Mute',S.muted);$('snd').classList.toggle('hot',S.muted);$('golive').hidden=!S.one&&!S.behind;
   document.querySelectorAll('[data-ch]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.ch===S.ch))}
 function load(id,at){S.gen++;S.played=false;S.paused=false;info();S.p?.loadVideoById?.({videoId:id,startSeconds:at});const g=S.gen;setTimeout(()=>{if(g===S.gen&&!S.played&&!S.paused&&S.p?.getPlayerState?.()===5)S.p.playVideo()},1500)}
-function tune(ch,hash=true){S.ch=ch;S.one=null;S.behind=false;S.err=0;const a=onAir(ch);S.k=a.k;load(a.v.id,a.at);history6();if(hash)history.replaceState(null,'','#channel-'+slugs[ch])}
-function advance(){if(S.one)return tune(S.ch);if(S.ch===AD&&!isLate()&&!preview)return tune(0);S.k=(S.k+1)%lineups[S.ch].length;load(cur().id,0);history6()}
+function tune(ch,hash=true){S.ch=ch;S.one=null;S.behind=false;S.err=0;const a=onAir(ch);S.k=a.k;S.l=a.l;S.c=a.c;load(a.v.id,a.at);history6();if(hash)history.replaceState(null,'','#channel-'+slugs[ch])}
+function advance(){if(S.one)return tune(S.ch);if(S.ch===AD&&!isLate()&&!preview)return tune(0);if(++S.k>=S.l.length){S.c++;S.l=order(S.ch,S.c);S.k=0}load(cur().id,0);history6()}
 function feature(v,ch){S.ch=ch;S.one=v;S.behind=false;load(v.id,0);history6();up()}
 const up=()=>$('live').scrollIntoView();
 
@@ -60,7 +71,7 @@ $('mrow').innerHTML=M.map((m,i)=>`<button class="mood" data-mood="${i}" title="$
 const why={};lineups.slice(1,11).forEach((l,c)=>l.forEach(i=>videos[i].d.forEach((n,lv)=>{(why[n]||={v:videos[i],c:c+1,lv})})));
 let fil=0;function wall(){$('fil').innerHTML=['Mixed',...names.slice(1,11)].map((n,i)=>`<button data-fil="${i}" aria-pressed="${i===fil}">${esc(n)}</button>`).join('');const on=new Set(videos.flatMap(v=>v.a.toLowerCase().split(/, | & /))),all=Object.keys(why).filter(n=>!on.has(n.toLowerCase())),pick=fil?all.filter(n=>why[n].c===fil).slice(0,36):[1,2,3,4,5,6,7,8,9,10].flatMap(c=>all.filter(n=>why[n].c===c).slice(0,3));if(!fil)pick.sort((a,b)=>(a.length*7+a.charCodeAt(1))%11-(b.length*7+b.charCodeAt(1))%11);$('wall').innerHTML=pick.map(n=>`<button data-name="${esc(n)}">${esc(n)}</button>`).join('')}
 
-let sig='';function guide(){const A=names.map((_,i)=>onAir(i)),k=A.map(a=>a.k).join()+isLate();if(k!==sig){sig=k;$('rows').innerHTML=A.map((a,i)=>{const shut=i===AD&&!isLate();return `<button class="g" data-ch="${i}" aria-pressed="${i===S.ch}"><span class="c">${esc(names[i])}</span><span class="s">${shut?'Opens at midnight':esc(a.v.a+' — '+a.v.s)}<span class="bar"${shut?' hidden':''}><i></i></span></span><span class="n">${shut?'Midnight to 5am, your time':'Next: '+esc(a.next.a+' — '+a.next.s)}</span><span class="t"></span></button>`}).join('')}
+let sig='';function guide(){const A=names.map((_,i)=>onAir(i)),k=A.map(a=>a.c+'.'+a.k).join()+isLate();if(k!==sig){sig=k;$('rows').innerHTML=A.map((a,i)=>{const shut=i===AD&&!isLate();return `<button class="g" data-ch="${i}" aria-pressed="${i===S.ch}"><span class="c">${esc(names[i])}</span><span class="s">${shut?'Opens at midnight':esc(a.v.a+' — '+a.v.s)}<span class="bar"${shut?' hidden':''}><i></i></span></span><span class="n">${shut?'Midnight to 5am, your time':'Next: '+esc(a.next.a+' — '+a.next.s)}</span><span class="t"></span></button>`}).join('')}
   document.querySelectorAll('.g').forEach((r,i)=>{const a=A[i];r.querySelector('i').style.width=a.at/a.v.duration*100+'%';r.querySelector('.t').textContent=i===AD&&!isLate()?'':Math.max(1,Math.round(a.left/60))+' min left'});
   const d=new Date,m=1440-d.getHours()*60-d.getMinutes();$('adwhen').textContent=isLate()?'You’re in TRBL now. On until 5am.':'Starts in '+(m>=60?Math.floor(m/60)+' hr ':'')+m%60+' min';$('adgo').textContent=isLate()?'Go After Dark':preview?'Sneak a look':'Open the guide'}
 function history6(){$('pch').textContent='TRBL: '+names[S.ch];let t=Date.now(),h='';const shut=S.ch===AD&&!isLate()&&!preview;for(let i=0;i<6&&!shut;i++){const a=onAir(S.ch,t);t-=(a.at+1)*1000;const b=onAir(S.ch,t),st=t-b.at*1000;h+=`<div class="li"><div><b>${esc(b.v.s)}</b><span>${esc(b.v.a)}, ${new Date(st).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}</span></div><button data-save="${esc(b.v.key)}">${finds.includes(b.v.key)?'Saved':'Save'}</button></div>`;t=st+1000}$('past').innerHTML=h}
@@ -96,5 +107,5 @@ function step(d){const n=isLate()||preview?12:11;tune((S.ch+d+n)%n)}
 $('chu').onclick=()=>step(1);$('chd').onclick=()=>step(-1);
 document.addEventListener('keydown',e=>{if(dlg.open||tvd.open)return;if(e.key==='Escape'&&big){big=false;return sync()}if(!(isBig()||$('remote').contains(document.activeElement)))return;const d={ArrowUp:-1,ArrowLeft:-1,ArrowDown:1,ArrowRight:1}[e.key];if(!d)return;e.preventDefault();step(d);$('remote').querySelector(`[data-ch="${S.ch}"]`).focus()});
 function route(first){if(location.hash==='#tv'){if(!tvd.open)tvopen();return}const c=slugs.indexOf(location.hash.replace('#channel-',''));if(c<0||c===AD&&!isLate()&&!preview)return;first?S.ch=c:tune(c,false)}
-addEventListener('hashchange',()=>route());icon('full','in','Full screen');route(true);S.k=onAir(S.ch).k;wall();drawFinds();guide();info();history6();setInterval(()=>{guide();status()},5000);connect();
+addEventListener('hashchange',()=>route());icon('full','in','Full screen');route(true);{const a=onAir(S.ch);S.k=a.k;S.l=a.l;S.c=a.c}wall();drawFinds();guide();info();history6();setInterval(()=>{guide();status()},5000);connect();
 }

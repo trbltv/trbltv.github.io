@@ -13,18 +13,6 @@ const videos=[
 ]
 },
 {
-"id": "eVli-tstM5E",
-"a": "Sabrina Carpenter",
-"s": "Espresso",
-"duration": 201,
-"n": "Light on its feet, with a much sharper tongue than it lets on.",
-"d": [
-"Remi Wolf",
-"Magdalena Bay",
-"Blu DeTiger"
-]
-},
-{
 "id": "suAR1PYFNYA",
 "a": "Dua Lipa",
 "s": "Houdini",
@@ -217,18 +205,6 @@ const videos=[
 ]
 },
 {
-"id": "BixwVsiDdZM",
-"a": "Luke Combs",
-"s": "Hurricane",
-"duration": 236,
-"n": "A heartbreak that arrives like weather.",
-"d": [
-"Charles Wesley Godwin",
-"49 Winchester",
-"Flatland Cavalry"
-]
-},
-{
 "id": "TGkMYMxi-hw",
 "a": "Kacey Musgraves",
 "s": "Deeper Well",
@@ -406,18 +382,6 @@ const videos=[
 "Vince Staples",
 "Boldy James",
 "billy woods"
-]
-},
-{
-"id": "xpVfcZ0ZcFM",
-"a": "Drake",
-"s": "God’s Plan",
-"duration": 357,
-"n": "The video gives most of its own budget away.",
-"d": [
-"Majid Jordan",
-"dvsn",
-"Roy Woods"
 ]
 },
 {
@@ -694,18 +658,6 @@ const videos=[
 "Caroline Polachek",
 "Hyd",
 "Oklou"
-]
-},
-{
-"id": "CXBFU97X61I",
-"a": "Miley Cyrus",
-"s": "End of the World",
-"duration": 253,
-"n": "If it's all ending, you may as well wear sequins.",
-"d": [
-"Alvvays",
-"Weyes Blood",
-"Molly Burch"
 ]
 },
 {
@@ -1054,18 +1006,6 @@ const videos=[
 "SAILORR",
 "No Guidnce",
 "Total"
-]
-},
-{
-"id": "yebNIHKAC4A",
-"a": "HUNTR/X",
-"s": "Golden",
-"duration": 199,
-"n": "From the film KPop Demon Hunters. Wait for that top note.",
-"d": [
-"XG",
-"tripleS",
-"Billlie"
 ]
 },
 {
@@ -1504,7 +1444,7 @@ const videos=[
 "id": "lIxQe1R5hs0",
 "a": "PinkPantheress & Zara Larsson",
 "s": "Stateside",
-"duration": 180,
+"duration": 194,
 "n": "Two pop stars, one transatlantic crush.",
 "d": [
 "Nia Archives",
@@ -1528,7 +1468,7 @@ const videos=[
 "id": "Zh4t2TaeA38",
 "a": "Tinashe",
 "s": "Melatonin",
-"duration": 180,
+"duration": 230,
 "n": "For anyone still awake.",
 "d": [
 "Kelela",
@@ -1636,13 +1576,889 @@ const videos=[
 "id": "NTpbbQUBbuo",
 "a": "Hozier",
 "s": "Too Sweet",
-"duration": 180,
+"duration": 249,
 "n": "He takes his whiskey neat and his bassline filthy.",
 "d": [
 "Fantastic Negrito",
 "Rag'n'Bone Man",
 "Bear's Den"
 ]
+},
+{
+"id": "82-jTNka3uc",
+"a": "Ariana Grande",
+"s": "hate that i made you love me",
+"duration": 180,
+"n": "Pure pop revenge, played completely straight-faced.",
+"d": [
+"Victoria Monét",
+"Kali Uchis",
+"Ravyn Lenae"
+]
+},
+{
+"id": "32LLE6Zk6zc",
+"a": "Bruno Mars",
+"s": "I Just Might",
+"duration": 180,
+"n": "Old-school charm with the dial turned all the way up.",
+"d": [
+"Anderson .Paak",
+"Thundercat",
+"Durand Bernarr"
+]
+},
+{
+"id": "3CgmW3UNRdM",
+"a": "Sabrina Carpenter",
+"s": "House Tour",
+"duration": 180,
+"n": "She co-directed it with Margaret Qualley, and it won Best Editing at the VMAs.",
+"d": [
+"Gracie Abrams",
+"Lola Young",
+"Flowerovlove"
+]
+},
+{
+"id": "EHrt-gFgvXo",
+"a": "Madonna & Sabrina Carpenter",
+"s": "Bring Your Love",
+"duration": 180,
+"n": "Best Collaboration at the VMAs. Two generations, one dance floor.",
+"d": [
+"Kylie Minogue",
+"Róisín Murphy",
+"Ultra Naté"
+]
+},
+{
+"id": "KU5V5WZVcVE",
+"a": "Bad Bunny",
+"s": "NUEVAYoL",
+"duration": 180,
+"n": "Best Latin at the VMAs, and a love letter to Puerto Rican New York.",
+"d": [
+"Rauw Alejandro",
+"Buscabulla",
+"Chuwi"
+]
+},
+{
+"id": "B402rKl4bUg",
+"a": "Olivia Rodrigo",
+"s": "the cure",
+"duration": 180,
+"n": "Best Alternative at the VMAs. Big chorus, bad thoughts.",
+"d": [
+"beabadoobee",
+"Wet Leg",
+"Momma"
+]
+},
+{
+"id": "FMX98ROVRCE",
+"a": "LISA",
+"s": "DREAM (feat. Kentaro Sakaguchi)",
+"duration": 180,
+"n": "Best Pop at the VMAs. A short film that plays like a slow-burn romance.",
+"d": [
+"ROSÉ",
+"Tyla",
+"Yaeji"
+]
+},
+{
+"id": "eO3zsYsDnbI",
+"a": "Charli xcx",
+"s": "Camera",
+"duration": 180,
+"n": "Black and white, Vincent Cassel, and Charli at her coolest.",
+"d": [
+"Shygirl",
+"Caroline Polachek",
+"Bassvictim"
+]
+},
+{
+"id": "aWpw-Ynl0Yc",
+"a": "Miley Cyrus",
+"s": "Bass Persuades",
+"duration": 180,
+"n": "Miley goes loud, raw and gloriously over the top.",
+"d": [
+"Dua Lipa",
+"Yeah Yeah Yeahs",
+"Amyl and the Sniffers"
+]
+},
+{
+"id": "Hd_9uf6hKW8",
+"a": "Tate McRae",
+"s": "Housewife",
+"duration": 180,
+"n": "Glossy, cold and very, very rich.",
+"d": [
+"Addison Rae",
+"Chlöe",
+"Jade LeMac"
+]
+},
+{
+"id": "hX9S94XsySk",
+"a": "The Weeknd",
+"s": "Hong Kong (feat. Faye Wong)",
+"duration": 180,
+"n": "A neon goodbye to the city, with Faye Wong on the hook.",
+"d": [
+"Brent Faiyaz",
+"Cigarettes After Sex",
+"Bryant Barnes"
+]
+},
+{
+"id": "7sxVHYZ_PnA",
+"a": "Harry Styles",
+"s": "Aperture",
+"duration": 180,
+"n": "Disco, occasionally. Mostly heartbreak.",
+"d": [
+"Wallows",
+"Jungle",
+"Nation of Language"
+]
+},
+{
+"id": "XXIX2WnfbpE",
+"a": "Lady Gaga & Doechii",
+"s": "RUNWAY",
+"duration": 180,
+"n": "Directed by Parris Goebel, and made for strutting.",
+"d": [
+"Azealia Banks",
+"Rina Sawayama",
+"Brooke Candy"
+]
+},
+{
+"id": "yJtckcMHM2g",
+"a": "Madonna",
+"s": "Confessions II – The Film",
+"duration": 840,
+"n": "Fourteen minutes, six songs and one very crowded nightclub bathroom.",
+"d": [
+"Honey Dijon",
+"Arca",
+"Peggy Gou"
+]
+},
+{
+"id": "Dg47eNL_Usw",
+"a": "Ella Langley",
+"s": "Be Her",
+"duration": 180,
+"n": "The No. 9 song of the year: wide open, aching and loud.",
+"d": [
+"Kelsea Ballerini",
+"Sierra Ferrell",
+"Kaitlin Butts"
+]
+},
+{
+"id": "qCbFhjLU-aM",
+"a": "Luke Combs",
+"s": "Sleepless in a Hotel Room",
+"duration": 238,
+"n": "Just Luke, the band and that 3am hotel-room feeling.",
+"d": [
+"Cody Johnson",
+"Tyler Childers",
+"Drayton Farley"
+]
+},
+{
+"id": "SD4yRDY9mek",
+"a": "Drake",
+"s": "Janice STFU",
+"duration": 180,
+"n": "The biggest song from Iceman, and the year’s top Drake hit.",
+"d": [
+"21 Savage",
+"PARTYNEXTDOOR",
+"Smiley"
+]
+},
+{
+"id": "rVD-zV6ctoM",
+"a": "Don Toliver",
+"s": "E85",
+"duration": 180,
+"n": "High octane, low patience: Don Toliver with the gas pedal down.",
+"d": [
+"Travis Scott",
+"Teezo Touchdown",
+"Lancey Foux"
+]
+},
+{
+"id": "a4tdS3IB294",
+"a": "Malcolm Todd",
+"s": "Earrings",
+"duration": 261,
+"n": "A small, sad song about a lost pair of earrings that got very big.",
+"d": [
+"Omar Apollo",
+"Dominic Fike",
+"Eem Triplin"
+]
+},
+{
+"id": "mQezde_qeXw",
+"a": "sombr",
+"s": "Homewrecker",
+"duration": 180,
+"n": "Sun-scorched forbidden romance with Quenlin Blackwell and Milo Manheim.",
+"d": [
+"Benson Boone",
+"The Last Dinner Party",
+"Briston Maroney"
+]
+},
+{
+"id": "fO4ViYDw2l8",
+"a": "Cody Johnson",
+"s": "The Fall",
+"duration": 180,
+"n": "Every scar was worth the ride. Big, warm and unashamed.",
+"d": [
+"Parker McCollum",
+"Zach Top",
+"Colby Acuff"
+]
+},
+{
+"id": "tW8F8JCn6UQ",
+"a": "HARDY, Eric Church, Morgan Wallen & Tim McGraw",
+"s": "McArthur",
+"duration": 180,
+"n": "Four generations of country, one story song, no shortcuts.",
+"d": [
+"Jelly Roll",
+"Bailey Zimmerman",
+"Ian Munsick"
+]
+},
+{
+"id": "0Gxu80LxI0w",
+"a": "Megan Moroney",
+"s": "Beautiful Things",
+"duration": 180,
+"n": "Made from her fans’ own clips: a love letter shaped like a scrapbook.",
+"d": [
+"Ella Langley",
+"Kacey Musgraves",
+"Kassi Ashton"
+]
+},
+{
+"id": "_sGYTO--kS4",
+"a": "Luke Combs",
+"s": "Rethink Some Things",
+"duration": 180,
+"n": "Luke in the studio, falling apart over one woman in real time.",
+"d": [
+"Morgan Wallen",
+"Turnpike Troubadours",
+"Muscadine Bloodline"
+]
+},
+{
+"id": "AIPzbeQMn9Y",
+"a": "Shaboozey & Jelly Roll",
+"s": "Amen",
+"duration": 180,
+"n": "Two men who’ve done some living, singing like it’s Sunday.",
+"d": [
+"Koe Wetzel",
+"Teddy Swims",
+"Kolby Cooper"
+]
+},
+{
+"id": "0-jSotRMNL8",
+"a": "Max McNown",
+"s": "Better Me For You (Brown Eyes)",
+"duration": 195,
+"n": "One guitar, one apology, and a voice that cracks in the right places.",
+"d": [
+"Noah Kahan",
+"Zach Bryan",
+"Wyatt Flores"
+]
+},
+{
+"id": "dXiCwpboxYw",
+"a": "Jason Aldean",
+"s": "Don’t Tell On Me",
+"duration": 180,
+"n": "Fireside and close-up: Aldean keeping a secret in plain sight.",
+"d": [
+"Luke Bryan",
+"Brantley Gilbert",
+"Dillon Carmichael"
+]
+},
+{
+"id": "MoR47PedfaU",
+"a": "Drake",
+"s": "Shabang",
+"duration": 180,
+"n": "Cold, expensive and a little paranoid. Peak Iceman.",
+"d": [
+"Future",
+"Lil Durk",
+"Nardo Wick"
+]
+},
+{
+"id": "syc4SzrubKY",
+"a": "DaBaby",
+"s": "POP DAT THANG",
+"duration": 180,
+"n": "Pure bounce, built for the club and nothing else.",
+"d": [
+"GloRilla",
+"Sexyy Red",
+"Hunxho"
+]
+},
+{
+"id": "s_TUESTU7_4",
+"a": "Lil Uzi Vert",
+"s": "What You Saying",
+"duration": 180,
+"n": "Uzi back in fashion mode, with a star-packed video.",
+"d": [
+"Playboi Carti",
+"Ken Carson",
+"Nettspend"
+]
+},
+{
+"id": "NSZ26l3DIKE",
+"a": "Yung Miami",
+"s": "Spend Dat",
+"duration": 180,
+"n": "Miami talks money, and the money listens.",
+"d": [
+"Latto",
+"Flo Milli",
+"BossMan Dlow"
+]
+},
+{
+"id": "FFamEq1PilQ",
+"a": "Mac Miller",
+"s": "Cinderella (feat. Ty Dolla $ign)",
+"duration": 180,
+"n": "Ten years later, the long, soft one came back up the charts.",
+"d": [
+"Anderson .Paak",
+"Thundercat",
+"Kota the Friend"
+]
+},
+{
+"id": "ipOSrQNrp1U",
+"a": "Drake, Future & Molly Santana",
+"s": "Ran To Atlanta",
+"duration": 180,
+"n": "Drake and Future back together, with Molly Santana stealing the end.",
+"d": [
+"Young Thug",
+"Gunna",
+"Lil Gotit"
+]
+},
+{
+"id": "mcg4z1gGbEw",
+"a": "T.I.",
+"s": "LET ’EM KNOW",
+"duration": 180,
+"n": "T.I. and Pharrell, shot by Hype Williams. A real comeback.",
+"d": [
+"Young Jeezy",
+"Pusha T",
+"Larry June"
+]
+},
+{
+"id": "fEl_ug9VfvQ",
+"a": "BossMan Dlow",
+"s": "Motion Party",
+"duration": 180,
+"n": "Florida-cool flow that makes any room a party.",
+"d": [
+"Rob49",
+"Hunxho",
+"Skilla Baby"
+]
+},
+{
+"id": "MPuK06zUIhc",
+"a": "Pooh Shiesty",
+"s": "FDO",
+"duration": 320,
+"n": "First day out, and he spends all of it rapping.",
+"d": [
+"Big30",
+"Lil Durk",
+"Big Scarr"
+]
+},
+{
+"id": "PXxbEfhtDiM",
+"a": "Lil Baby",
+"s": "Dead Fresh",
+"duration": 180,
+"n": "Bottega, Maybachs and a family-first victory lap.",
+"d": [
+"Gunna",
+"Rylo Rodriguez",
+"Lil Keed"
+]
+},
+{
+"id": "QH-wXwO7IEI",
+"a": "Don Toliver",
+"s": "Body",
+"duration": 180,
+"n": "Don slows it down and lets the falsetto do the work.",
+"d": [
+"Travis Scott",
+"Brent Faiyaz",
+"Lancey Foux"
+]
+},
+{
+"id": "A__GXZsG3hk",
+"a": "Tems",
+"s": "What You Need",
+"duration": 239,
+"n": "Quiet, sure and impossible to argue with.",
+"d": [
+"Ayra Starr",
+"SZA",
+"Odeal"
+]
+},
+{
+"id": "SOJpE1KMUbo",
+"a": "Dave & Tems",
+"s": "Raindance",
+"duration": 221,
+"n": "A No. 1 in the UK, and a slow dance everywhere else.",
+"d": [
+"Burna Boy",
+"Tiwa Savage",
+"Odeal"
+]
+},
+{
+"id": "3triLkS0nq4",
+"a": "Sam Fender & Olivia Dean",
+"s": "Rein Me In",
+"duration": 338,
+"n": "Stadium-sized heartbreak from Newcastle, with Olivia Dean on the other side.",
+"d": [
+"The War on Drugs",
+"Fontaines D.C.",
+"The Lathums"
+]
+},
+{
+"id": "SKs80r2Lp34",
+"a": "Noah Kahan",
+"s": "The Great Divide",
+"duration": 180,
+"n": "A song for the friend who drifted. Hard to watch, harder to stop.",
+"d": [
+"Hozier",
+"The Lumineers",
+"Briston Maroney"
+]
+},
+{
+"id": "L_peaQTY9sc",
+"a": "Noah Kahan",
+"s": "Orbiter (Live From New York)",
+"duration": 230,
+"n": "Live in New York, with the whole room singing it back.",
+"d": [
+"Gregory Alan Isakov",
+"Mt. Joy",
+"Hey, Nineteen"
+]
+},
+{
+"id": "ksnN8PMf30I",
+"a": "Victony",
+"s": "SLICK Remix (feat. Don Toliver & Summer Walker)",
+"duration": 150,
+"n": "Lagos swagger meets Houston haze, and Summer Walker steals the second half.",
+"d": [
+"Rema",
+"Ayra Starr",
+"Bayanni"
+]
+},
+{
+"id": "JKe5rMTVJC8",
+"a": "Ayra Starr",
+"s": "Gimme Dat",
+"duration": 261,
+"n": "Ayra Starr at her most playful, all bounce and no apologies.",
+"d": [
+"Tems",
+"Tyla",
+"Ruger"
+]
+},
+{
+"id": "ROFZ6p2hMKo",
+"a": "Shoday & FOLA",
+"s": "Paparazzi",
+"duration": 145,
+"n": "Flash-bulb fame turned into a slow, sweet groove.",
+"d": [
+"Victony",
+"Asake",
+"Odumodublvck"
+]
+},
+{
+"id": "cv5chGtfVTg",
+"a": "Wizkid, Asake",
+"s": "Turbulence",
+"duration": 149,
+"n": "Two of Lagos' biggest voices trading lines like old friends.",
+"d": [
+"Burna Boy",
+"Rema",
+"Seyi Vibez"
+]
+},
+{
+"id": "_POKM8PhWrA",
+"a": "BIEN",
+"s": "I'll Be Okay",
+"duration": 199,
+"n": "Ex-Sauti Sol frontman on his own, steady and hopeful.",
+"d": [
+"Sauti Sol",
+"Wizkid",
+"Bensoul"
+]
+},
+{
+"id": "8eP2y9CqhlQ",
+"a": "Jux",
+"s": "TENSION (feat. Tiwa Savage & Shoday)",
+"duration": 207,
+"n": "Exactly what the title says: a slow burn between two voices.",
+"d": [
+"Tiwa Savage",
+"Diamond Platnumz",
+"Shoday"
+]
+},
+{
+"id": "KkDHSWq7XGw",
+"a": "Jorja Smith",
+"s": "Alive feat. Wizkid",
+"duration": 200,
+"n": "Jorja's cool London calm with Wizkid floating over the top.",
+"d": [
+"Ella Mai",
+"Tems",
+"Cleo Sol"
+]
+},
+{
+"id": "lhfs1CzzUPM",
+"a": "Magdalena Bay",
+"s": "Killshot",
+"duration": 239,
+"n": "A disco breakup song that stays sharp all the way through.",
+"d": [
+"Caroline Polachek",
+"Japanese Breakfast",
+"Porches"
+]
+},
+{
+"id": "cTWeKhZhxT8",
+"a": "Dove Cameron",
+"s": "do the math",
+"duration": 255,
+"n": "Dove Cameron counting up the damage, with a smirk.",
+"d": [
+"Olivia Rodrigo",
+"Tate McRae",
+"Gracie Abrams"
+]
+},
+{
+"id": "e4aLN_GwpQU",
+"a": "Solana & Killertunes",
+"s": "OkunKun",
+"duration": 169,
+"n": "Late-night Afro-house that keeps you moving in the dark.",
+"d": [
+"Black Coffee",
+"Uncle Waffles",
+"Kabza De Small"
+]
+},
+{
+"id": "3cK-x_Oxfe0",
+"a": "earthsignchels",
+"s": "I Like It",
+"duration": 195,
+"n": "Soft, dreamy R&B that feels like a voice note to a crush.",
+"d": [
+"Snoh Aalegra",
+"Mariah the Scientist",
+"Amaarae"
+]
+},
+{
+"id": "jBKJbedSrA0",
+"a": "Doechii, SZA",
+"s": "girl, get up.",
+"duration": 196,
+"n": "A pep talk you can dance to, from two artists who mean it.",
+"d": [
+"Doja Cat",
+"Kehlani",
+"Odeal"
+]
+},
+{
+"id": "HQoB61gvVOw",
+"a": "Jamie Miller",
+"s": "Babydoll",
+"duration": 189,
+"n": "Big-voiced pop with a heartbreak that sounds good loud.",
+"d": [
+"Benson Boone",
+"Alex Warren",
+"Myles Smith"
+]
+},
+{
+"id": "DLV8FpyxZPQ",
+"a": "Ashe",
+"s": "Stop The Wedding!",
+"duration": 208,
+"n": "A movie-ending plot twist in three and a half minutes.",
+"d": [
+"Gracie Abrams",
+"Lizzy McAlpine",
+"Maisie Peters"
+]
+},
+{
+"id": "vutbVGewIcg",
+"a": "Anuel AA",
+"s": "Las Mas Bonitas Son P*tas",
+"duration": 158,
+"n": "Anuel at his most unfiltered, made for after hours.",
+"d": [
+"Bad Bunny",
+"Myke Towers",
+"Eladio Carrión"
+]
+},
+{
+"id": "q1nA6EYUcwg",
+"a": "Netto Brito, Luan Pereira",
+"s": "MEGA HAIR",
+"duration": 160,
+"n": "Brazilian funk swagger with a hook that won't leave.",
+"d": [
+"Anitta",
+"MC Ryan SP",
+"Luan Pereira"
+]
+},
+{
+"id": "ddkbVYutRXA",
+"a": "FUERZA REGIDA",
+"s": "MARLBORO ROJO",
+"duration": 197,
+"n": "Corridos with a punk edge and a cigarette between the teeth.",
+"d": [
+"Peso Pluma",
+"Junior H",
+"Xavi"
+]
+},
+{
+"id": "m6r6nbMxcA8",
+"a": "Brent Faiyaz",
+"s": "like it was.",
+"duration": 222,
+"n": "Brent Faiyaz looking back, quiet and a little bruised.",
+"d": [
+"Daniel Caesar",
+"SZA",
+"Dijon"
+]
+},
+{
+"id": "mNrN4IGNN4s",
+"a": "Joyce Wrice",
+"s": "Break Me In",
+"duration": 172,
+"n": "Joyce Wrice making old-school R&B feel brand new.",
+"d": [
+"Victoria Monét",
+"Mariah the Scientist",
+"Amber Mark"
+]
+},
+{
+"id": "90ge5k1_Glk",
+"a": "knw",
+"s": "hopeless romantic",
+"duration": 188,
+"n": "Bedroom R&B for anyone who still believes.",
+"d": [
+"Brent Faiyaz",
+"DESTIN CONRAD",
+"Joyce Wrice"
+]
+},
+{
+"id": "FhFBYQG8Xg4",
+"a": "The Womack Sisters",
+"s": "If I Let You",
+"duration": 240,
+"n": "Family harmonies straight from a gospel-soul bloodline.",
+"d": [
+"Lalah Hathaway",
+"Chloe x Halle",
+"Joyce Wrice"
+]
+},
+{
+"id": "FZILSMWade0",
+"a": "Bryson Tiller",
+"s": "Drop The Lo",
+"duration": 162,
+"n": "Bryson Tiller back in the late-night lane he built.",
+"d": [
+"PARTYNEXTDOOR",
+"Brent Faiyaz",
+"DESTIN CONRAD"
+]
+},
+{
+"id": "8WYHDfJDPDc",
+"a": "Nelly & Kelly Rowland",
+"s": "Dilemma",
+"duration": 281,
+"n": "The St. Louis summer anthem everyone still knows every word to.",
+"d": [
+"Ja Rule",
+"Mario",
+"Chingy"
+]
+},
+{
+"id": "U0CGsw6h60k",
+"a": "Rihanna & Drake",
+"s": "What's My Name?",
+"duration": 265,
+"n": "Rihanna in New York, and a pickup line that actually worked.",
+"d": [
+"Ciara",
+"Keri Hilson",
+"Kelis"
+]
+},
+{
+"id": "Eo-KmOd3i7s",
+"a": "*NSYNC",
+"s": "Bye Bye Bye",
+"duration": 239,
+"n": "Puppet strings, a speeding car and the dance that defined 2000.",
+"d": [
+"Backstreet Boys",
+"98 Degrees",
+"O-Town"
+]
+},
+{
+"id": "WBKnpyoFEBo",
+"a": "Jordin Sparks & Chris Brown",
+"s": "No Air",
+"duration": 288,
+"n": "A floating, rain-soaked duet that ruled 2008.",
+"d": [
+"Leona Lewis",
+"Ne-Yo",
+"Mario"
+]
+},
+{
+"id": "s8QYxmpuyxg",
+"a": "Avril Lavigne",
+"s": "My Happy Ending",
+"duration": 241,
+"n": "Avril flipping through a breakup like an old photo album.",
+"d": [
+"Kelly Clarkson",
+"Michelle Branch",
+"Skye Sweetnam"
+]
+},
+{
+"id": "t4H_Zoh7G5A",
+"a": "Jennifer Lopez & Pitbull",
+"s": "On The Floor",
+"duration": 267,
+"n": "J.Lo turns a Lambada sample into a club takeover.",
+"d": [
+"Shakira",
+"Enrique Iglesias",
+"Inna"
+]
+},
+{
+"id": "C-dvTjK_07c",
+"a": "Usher & Pitbull",
+"s": "DJ Got Us Fallin' In Love",
+"duration": 247,
+"n": "Peak 2010 club pop, built for a crowded dance floor.",
+"d": [
+"Taio Cruz",
+"Jason Derulo",
+"Iyaz"
+]
+},
+{
+"id": "AYC2FUutdKA",
+"a": "3OH!3 & Kesha",
+"s": "My First Kiss",
+"duration": 211,
+"n": "Two loud bros and Kesha being exactly as chaotic as you remember.",
+"d": [
+"LMFAO",
+"Cobra Starship",
+"Breathe Carolina"
+]
 }
 ];
-const lineups=[[0, 80, 26, 122, 70, 43, 5, 58, 9, 59, 14, 117, 1, 91, 30, 127, 71, 103, 21, 74, 86, 101, 35, 37, 2, 81, 72, 60, 47, 134, 27, 102, 75, 11, 20, 18, 78, 104, 4, 23, 87, 130, 92, 44, 88, 61, 6, 106, 3, 82, 10, 62, 15, 13, 50, 17, 25, 34, 28, 113, 94, 116, 38, 83, 112, 63, 51, 36, 89, 114, 48, 115, 95, 64, 31, 111, 76, 131, 90, 118, 52, 121, 29, 120, 53, 45, 97, 65, 7, 84, 96, 22, 124, 107, 32, 66, 79, 119, 16, 19, 54, 132, 110, 136, 98, 125, 77, 67, 108, 55, 128, 49, 24, 126, 99, 135, 123, 33, 12, 133, 93, 73, 56, 129, 100, 46, 57, 69, 8, 85, 105, 68], [0, 70, 1, 71, 2, 72, 78, 4, 88, 3, 50, 94, 51, 95, 52, 53, 97, 96, 54, 98, 55, 99, 56, 100, 57, 58, 59, 103, 101, 60, 102, 104, 61, 106, 62, 113, 63, 115, 64, 120, 65, 124, 66, 125, 67, 128, 133, 69, 68], [5, 47, 6, 48, 7, 49, 8, 74, 44, 116, 45, 136, 46], [9, 75, 10, 76, 79, 12, 117, 11, 13, 118, 119, 73], [14, 20, 15, 90, 16, 93, 91, 18, 17, 121, 19, 129], [21, 25, 22, 105, 23, 111, 24], [26, 86, 27, 87, 28, 89, 29, 107, 77, 123, 80, 127, 81, 130, 82, 83, 131, 84, 132, 135, 85], [30, 92, 31, 110, 122, 134, 34, 32, 33], [35, 38, 108, 37, 36, 126], [39, 41, 40, 42], [112, 114], [4, 73, 75, 76, 12, 78, 10, 26, 81, 29, 97, 11, 30, 101, 31, 109, 112, 41, 117, 33, 47, 119, 48, 122, 52, 123, 53, 126, 55, 127, 59, 128, 60, 130, 62, 131, 64]];
+const lineups=[[0, 181, 125, 33, 95, 40, 28, 134, 70, 60, 124, 31, 19, 78, 3, 61, 98, 138, 25, 112, 71, 43, 121, 155, 97, 62, 160, 166, 107, 201, 2, 79, 111, 180, 146, 135, 126, 139, 99, 81, 198, 63, 47, 129, 161, 173, 48, 156, 26, 140, 101, 103, 131, 64, 15, 23, 49, 82, 162, 141, 27, 167, 108, 65, 72, 113, 20, 45, 50, 154, 34, 80, 110, 143, 127, 66, 87, 148, 137, 202, 152, 144, 51, 83, 115, 67, 109, 175, 130, 68, 52, 201, 199, 157, 30, 168, 119, 195, 53, 183, 41, 191, 147, 74, 142, 204, 75, 114, 120, 187, 164, 84, 54, 149, 76, 89, 21, 46, 122, 116, 35, 188, 55, 102, 151, 90, 17, 197, 105, 199, 123, 150, 197, 91, 56, 44, 128, 158, 170, 198, 73, 202, 200, 171, 165, 159, 57, 92, 42, 136, 153, 69, 11, 118, 132, 93, 58, 204, 77, 203, 117, 174, 133, 86, 59, 169, 172, 94, 18, 200, 22, 203], [0, 95, 1, 3, 98, 97, 96, 2, 99, 47, 48, 101, 49, 108, 50, 110, 51, 115, 52, 119, 53, 120, 54, 122, 55, 123, 56, 128, 57, 132, 58, 133, 59, 134, 60, 61, 138, 62, 135, 139, 63, 140, 64, 141, 65, 143, 66, 144, 67, 182, 68, 183, 74, 187, 89, 188, 90, 199, 91, 202, 92, 93, 204, 94, 203], [4, 70, 5, 111, 6, 131, 7, 137, 41, 151, 42, 172, 43, 173, 45, 201, 46, 44, 174], [8, 71, 9, 72, 75, 11, 112, 10, 12, 113, 114, 69], [13, 124, 14, 146, 15, 16, 152, 147, 17, 153, 18, 85, 155, 156, 88, 154, 157, 116, 158, 86], [19, 198, 20, 199, 21, 200, 22, 201, 23, 202, 100, 106, 204, 197, 203], [24, 125, 25, 126, 26, 27, 127, 130, 142, 76, 150, 73, 77, 181, 78, 185, 79, 186, 192, 81, 193, 82, 80, 194, 83, 195, 84, 196, 102, 198, 118, 200], [28, 160, 29, 161, 162, 163, 87, 30, 164, 105, 165, 117, 31, 166, 129, 167, 148, 168, 149, 197, 159, 169], [32, 121, 34, 189, 35, 33, 190, 103, 191, 136], [36, 38, 37, 39], [107, 177, 109, 170, 179, 180, 175, 178, 171, 184, 176], [3, 77, 9, 92, 96, 11, 104, 10, 24, 107, 27, 112, 28, 114, 29, 117, 118, 38, 121, 31, 44, 122, 45, 123, 49, 125, 50, 126, 52, 145, 55, 175, 56, 177, 58, 181, 60, 186, 69, 189, 71, 192, 72, 193, 74, 196]];
