@@ -32,7 +32,7 @@ function drawFinds(){$('fc').textContent=finds.length;$('copy').hidden=!finds.le
 // The status changes every hour, with the time of day, or when someone taps it.
 let tap=0;function status(){const late=isLate()||S.ch===AD;document.body.classList.toggle('night',late);document.querySelector('meta[name=theme-color]').content=late?'#0d0726':'#0e0408';const h=new Date().getHours(),l=STATUSES[late?'late':h<12?'morning':h<17?'afternoon':'evening'],t=l[(Math.floor(Date.now()/36e5)+tap)%l.length];if($('line').textContent!==t)$('line').textContent=t}
 $('tag').onclick=()=>{tap++;status()};
-function info(){const v=cur();status();$('chn').textContent=names[S.ch];$('chan').textContent='TRBL: '+names[S.ch]+(S.one?', featured':'');$('song').textContent=v.s;$('artist').textContent=v.a;$('note').textContent=v.n;const on=finds.includes(v.key);$('save').textContent=on?'Saved':'Save this song';
+function info(){const v=cur();status();$('chn').textContent=names[S.ch];$('chan').textContent='TRBL: '+names[S.ch]+(S.one?', featured':'');$('song').textContent=v.s;$('artist').textContent=v.a;$('fss').textContent=v.s;$('fsa').textContent=v.a;$('note').textContent=v.n;const on=finds.includes(v.key);$('save').textContent=on?'Saved':'Save this song';
   $('deep').innerHTML=v.d.map((n,i)=>`<li><button data-name="${esc(n)}">${esc(n)}<small>${['Close match','Further out','Deep cut'][i]}</small></button></li>`).join('');
   icon('play',S.paused?'play':'pause',S.paused?'Play':'Pause');icon('snd',S.muted?'off':'on',S.muted?'Turn sound on':'Mute',S.muted);$('snd').classList.toggle('hot',S.muted);$('golive').hidden=!S.one&&!S.behind;
   document.querySelectorAll('[data-ch]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.ch===S.ch))}
