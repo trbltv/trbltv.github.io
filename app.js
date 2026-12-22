@@ -87,7 +87,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   else if(d.save){toggle(d.save);if(dlg.open)who($('dt').textContent)}else if(d.name)who(d.name);else if('x'in d)dlg.close();
   else if(d.fil){fil=+d.fil;wall();document.querySelector(`[data-fil="${fil}"]`).focus()}
   else if(d.mood){const o=M[d.mood][1];tune(o[Math.floor(Math.random()*o.length)]);up()}
-  else if(d.art){const a=artists.find(x=>x.slug===F[d.art]);feature(videos.find(v=>v.id===a.video),+d.art)}
+  else if(d.art){const a=artists.find(x=>x.slug===F[d.art]);feature(videos.find(v=>v.id===a.video),a.channel)}
   else if(b.id==='rand'){let c;do c=1+Math.floor(Math.random()*10);while(c===S.ch);tune(c)}
   else if(b.id==='adgo'){if(isLate()||preview){tune(AD);up()}else $('guide').scrollIntoView()}});
 const st=$('stage');let big=false;const isBig=()=>big||document.fullscreenElement===st;function sync(){st.classList.toggle('big',isBig());document.body.classList.toggle('full',big);icon('full',isBig()?'out':'in',isBig()?'Exit full screen':'Full screen')}
