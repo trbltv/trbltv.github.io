@@ -37,18 +37,6 @@ const videos=[
 ]
 },
 {
-"id": "fHI8X4OXluQ",
-"a": "The Weeknd",
-"s": "Blinding Lights",
-"duration": 263,
-"n": "An '80s synth chase scene with one very bad night in it.",
-"d": [
-"Kavinsky",
-"The Midnight",
-"Black Atlass"
-]
-},
-{
 "id": "SBjQ9tuuTJQ",
 "a": "Foo Fighters",
 "s": "The Pretender",
@@ -2459,6 +2447,702 @@ const videos=[
 "Cobra Starship",
 "Breathe Carolina"
 ]
+},
+{
+"id": "Phh3oVCtzBg",
+"a": "Geese",
+"s": "Taxes",
+"duration": 197,
+"n": "Best New Artist nominees, playing to a crowd that wants to eat them alive.",
+"d": [
+"The Strokes",
+"Black Country, New Road",
+"Cameron Winter"
+]
+},
+{
+"id": "NlohfwTunwU",
+"a": "Kacey Musgraves",
+"s": "Dry Spell",
+"duration": 198,
+"n": "335 days single and a supermarket full of double meanings.",
+"d": [
+"Megan Moroney",
+"Ella Langley",
+"Charley Crockett"
+]
+},
+{
+"id": "nmZBkJI7g_k",
+"a": "Pierce The Veil",
+"s": "So Far So Fake",
+"duration": 180,
+"n": "Post-hardcore drama with a chorus built for screaming back.",
+"d": [
+"Sleeping With Sirens",
+"Bring Me The Horizon",
+"Dayseeker"
+]
+},
+{
+"id": "xtrpsoAHmwc",
+"a": "Sleeping With Sirens",
+"s": "An Ending In Itself",
+"duration": 180,
+"n": "Kellin Quinn's high notes over a heavier, darker band.",
+"d": [
+"Pierce The Veil",
+"Bad Omens",
+"Hot Milk"
+]
+},
+{
+"id": "80VTmBAnTSE",
+"a": "Spiritbox",
+"s": "Soft Spine",
+"duration": 180,
+"n": "Courtney LaPlante switches from whisper to roar without blinking.",
+"d": [
+"Bad Omens",
+"Poppy",
+"Jinjer"
+]
+},
+{
+"id": "lBGcloF8LIY",
+"a": "Wolf Alice",
+"s": "Bloom Baby Bloom",
+"duration": 180,
+"n": "Ellie Rowsell goes full glam-rock and dares you to look away.",
+"d": [
+"Florence + The Machine",
+"Wet Leg",
+"The Big Moon"
+]
+},
+{
+"id": "lbc6CcZTp5E",
+"a": "Wet Leg",
+"s": "mangetout",
+"duration": 180,
+"n": "Sneering, funny and loud: a breakup song with teeth.",
+"d": [
+"Wolf Alice",
+"Yeah Yeah Yeahs",
+"Lambrini Girls"
+]
+},
+{
+"id": "dOI_QTmK8Ks",
+"a": "HAIM",
+"s": "Relationships",
+"duration": 180,
+"n": "Three sisters, one long rant about love, perfectly in sync.",
+"d": [
+"Fleetwood Mac",
+"Phoebe Bridgers",
+"Wild Pink"
+]
+},
+{
+"id": "-VEpcGrCOWY",
+"a": "beabadoobee",
+"s": "Ever Seen",
+"duration": 180,
+"n": "Soft guitars and a sweet voice hiding a sharp edge.",
+"d": [
+"Clairo",
+"Soccer Mommy",
+"Remi Wolf"
+]
+},
+{
+"id": "xGRH6MvX2Oo",
+"a": "The Warning",
+"s": "Kerosene",
+"duration": 180,
+"n": "Three sisters from Monterrey who play like a stadium band.",
+"d": [
+"Halestorm",
+"Spiritbox",
+"Nova Twins"
+]
+},
+{
+"id": "JJpFTUP6fIo",
+"a": "Sleep Token",
+"s": "Emergence",
+"duration": 180,
+"n": "Masked, mysterious and heavier than it first lets on.",
+"d": [
+"Bad Omens",
+"Spiritbox",
+"Imminence"
+]
+},
+{
+"id": "Bw72CQYfHvY",
+"a": "Hayley Williams",
+"s": "Ego Death at a Bachelorette Party",
+"duration": 180,
+"n": "Hayley on her own, funny and raw about falling apart in public.",
+"d": [
+"Paramore",
+"Phoebe Bridgers",
+"Snail Mail"
+]
+},
+{
+"id": "Vrr3lRLjZ1Y",
+"a": "Crossfade",
+"s": "Cold",
+"duration": 209,
+"n": "Pure mid-2000s rock radio, all ache and big guitars.",
+"d": [
+"Three Days Grace",
+"Seether",
+"Shinedown"
+]
+},
+{
+"id": "DWaB4PXCwFU",
+"a": "Breaking Benjamin",
+"s": "The Diary of Jane",
+"duration": 208,
+"n": "The riff and the scream every 2006 car stereo knew by heart.",
+"d": [
+"Three Days Grace",
+"Chevelle",
+"Starset"
+]
+},
+{
+"id": "yN3lUM-r6bk",
+"a": "Apocalyptica & Adam Gontier",
+"s": "I Don't Care",
+"duration": 220,
+"n": "Finnish cellos playing like metal guitars, with Three Days Grace's singer up front.",
+"d": [
+"Evanescence",
+"Breaking Benjamin",
+"Lacuna Coil"
+]
+},
+{
+"id": "8bbTtPL1jRs",
+"a": "My Chemical Romance",
+"s": "Famous Last Words",
+"duration": 262,
+"n": "Black Parade-era MCR walking through fire, literally.",
+"d": [
+"Fall Out Boy",
+"Panic! At The Disco",
+"Thursday"
+]
+},
+{
+"id": "RUi54JTgL5s",
+"a": "Simple Plan",
+"s": "Perfect",
+"duration": 180,
+"n": "The pop-punk letter to your parents everyone wrote in 2003.",
+"d": [
+"Good Charlotte",
+"Sum 41",
+"Yellowcard"
+]
+},
+{
+"id": "_wjFahULCK8",
+"a": "Metro Station",
+"s": "Shake It",
+"duration": 185,
+"n": "Synths, skinny jeans and a hook that hit the top 10.",
+"d": [
+"Cobra Starship",
+"3OH!3",
+"Hey Monday"
+]
+},
+{
+"id": "RvnkAtWcKYg",
+"a": "Paramore",
+"s": "Decode",
+"duration": 254,
+"n": "Hayley Williams at full power, straight off the Twilight soundtrack.",
+"d": [
+"Flyleaf",
+"Hayley Williams",
+"Tonight Alive"
+]
+},
+{
+"id": "XleOkGsYgO8",
+"a": "The All-American Rejects",
+"s": "Move Along",
+"duration": 242,
+"n": "An arena-sized pep talk wrapped in pop-punk.",
+"d": [
+"Fall Out Boy",
+"Yellowcard",
+"The Maine"
+]
+},
+{
+"id": "H1Yt0xJKDY8",
+"a": "Mariah Carey",
+"s": "Obsessed",
+"duration": 180,
+"n": "Mariah in a fake mustache, playing the stalker who just won't take the hint.",
+"d": [
+"Ciara",
+"Keri Hilson",
+"Kelis"
+]
+},
+{
+"id": "_NPe8d6n8qU",
+"a": "Mariah Carey",
+"s": "Type Dangerous",
+"duration": 180,
+"n": "Mariah takes down every bad date in seven acts, MrBeast included.",
+"d": [
+"Ariana Grande",
+"Victoria Monét",
+"Amber Mark"
+]
+},
+{
+"id": "qjCZF8VkAaU",
+"a": "Summer Walker",
+"s": "Spend It",
+"duration": 180,
+"n": "Summer Walker knows what she's worth and wants it in cash.",
+"d": [
+"SZA",
+"Kehlani",
+"Mariah the Scientist"
+]
+},
+{
+"id": "hZ2nxrPHHe0",
+"a": "Coco Jones",
+"s": "Taste",
+"duration": 180,
+"n": "A Britney 'Toxic' flip turned into a slow-burn R&B crush.",
+"d": [
+"Victoria Monét",
+"Chlöe",
+"Ambré"
+]
+},
+{
+"id": "F5S0rnc3828",
+"a": "Giveon",
+"s": "Twenties",
+"duration": 180,
+"n": "That deep baritone looking back on the love that got away.",
+"d": [
+"Daniel Caesar",
+"Brent Faiyaz",
+"Lucky Daye"
+]
+},
+{
+"id": "g6eFgF0Pd4g",
+"a": "Durand Bernarr",
+"s": "Am I Okay?!",
+"duration": 180,
+"n": "A vocal acrobat checking in on himself, beautifully unhinged.",
+"d": [
+"Lucky Daye",
+"Anderson .Paak",
+"Moonchild"
+]
+},
+{
+"id": "E0YZRXu2Bj8",
+"a": "Teyana Taylor & Lucky Daye",
+"s": "Hard Part",
+"duration": 180,
+"n": "A desert drive through the part of a breakup no one warns you about.",
+"d": [
+"SZA",
+"Jhené Aiko",
+"Durand Bernarr"
+]
+},
+{
+"id": "MRcX-HYLKJM",
+"a": "Lucky Daye & Muni Long",
+"s": "Knockin",
+"duration": 180,
+"n": "Two of R&B's best voices with a live band behind them.",
+"d": [
+"Teyana Taylor",
+"Muni Long",
+"The Paradox"
+]
+},
+{
+"id": "DHoKSOUH3go",
+"a": "Kehlani",
+"s": "Out the Window",
+"duration": 180,
+"n": "Nostalgic, flirty Kehlani throwing caution out the window.",
+"d": [
+"Summer Walker",
+"Tinashe",
+"Kiana Ledé"
+]
+},
+{
+"id": "htQBS2Ikz6c",
+"a": "ROSALÍA, Björk & Yves Tumor",
+"s": "Berghain",
+"duration": 180,
+"n": "Opera, techno and a whole orchestra following ROSALÍA through her errands.",
+"d": [
+"Björk",
+"FKA twigs",
+"Arca"
+]
+},
+{
+"id": "4KXnboPN1p4",
+"a": "Phoebe Bridgers",
+"s": "Lost Boys",
+"duration": 180,
+"n": "Phoebe as an elf queen leading a Renaissance-faire gang through the suburbs.",
+"d": [
+"boygenius",
+"Lucy Dacus",
+"Christian Lee Hutson"
+]
+},
+{
+"id": "L41anOxYurk",
+"a": "Lainey Wilson",
+"s": "Can't Sit Still",
+"duration": 215,
+"n": "Lainey in black leather, too wired to slow down.",
+"d": [
+"Ella Langley",
+"Miranda Lambert",
+"Lauren Watkins"
+]
+},
+{
+"id": "0W-N1DqpmiM",
+"a": "Slayyyter",
+"s": "DANCE...",
+"duration": 180,
+"n": "Best New Artist nominee with pure club-kid pop chaos.",
+"d": [
+"Charli xcx",
+"Kim Petras",
+"Cobrah"
+]
+},
+{
+"id": "MX6ZbnN0z6E",
+"a": "Rebecca Black",
+"s": "Hot Wet Delirious",
+"duration": 180,
+"n": "Rebecca Black, fully reinvented as a sweaty after-hours pop star.",
+"d": [
+"Slayyyter",
+"Kesha",
+"Hannah Diamond"
+]
+},
+{
+"id": "5Wq1iDyEjF8",
+"a": "SIENNA SPIRO",
+"s": "The Visitor",
+"duration": 180,
+"n": "Best New Artist nominee with a huge voice and a haunting ballad.",
+"d": [
+"Adele",
+"Olivia Dean",
+"Lola Young"
+]
+},
+{
+"id": "zLXa1087N48",
+"a": "Remi Wolf",
+"s": "Twiggy",
+"duration": 180,
+"n": "Best New Artist nominee: technicolor funk-pop with a wink.",
+"d": [
+"Still Woozy",
+"beabadoobee",
+"Dominic Fike"
+]
+},
+{
+"id": "MsZhYgo9MoA",
+"a": "Rema",
+"s": "Baby (Is It a Crime)",
+"duration": 180,
+"n": "Rema flips a Sade classic into a late-night Afrobeats slow burn.",
+"d": [
+"Wizkid",
+"Ayra Starr",
+"Bayanni"
+]
+},
+{
+"id": "xiZUf98A1Ts",
+"a": "Tyla",
+"s": "CHANEL",
+"duration": 180,
+"n": "Tyla turning amapiano into pure luxury, one hip roll at a time.",
+"d": [
+"Ayra Starr",
+"Tems",
+"Uncle Waffles"
+]
+},
+{
+"id": "CQIYbytAyVQ",
+"a": "Tyla & Wizkid",
+"s": "DYNAMITE",
+"duration": 180,
+"n": "Johannesburg meets Lagos on a beat built to slow-dance to.",
+"d": [
+"Burna Boy",
+"Rema",
+"Kabza De Small"
+]
+},
+{
+"id": "eKzmRnetw-c",
+"a": "Burna Boy",
+"s": "Higher",
+"duration": 180,
+"n": "The African Giant reaching for something bigger, with a choir behind him.",
+"d": [
+"Davido",
+"Wizkid",
+"Seyi Vibez"
+]
+},
+{
+"id": "7adDm9YACpE",
+"a": "Davido",
+"s": "Funds (feat. ODUMODUBLVCK & Chike)",
+"duration": 180,
+"n": "Davido, a rapper and a crooner celebrating money well spent.",
+"d": [
+"Burna Boy",
+"Asake",
+"ODUMODUBLVCK"
+]
+},
+{
+"id": "HLnf2Hz7uNQ",
+"a": "Wizkid",
+"s": "Kese (Dance)",
+"duration": 180,
+"n": "Big Wiz telling everyone exactly what to do: dance.",
+"d": [
+"Davido",
+"Tems",
+"Ruger"
+]
+},
+{
+"id": "uNW7zPzZNtE",
+"a": "Shallipopi & Burna Boy",
+"s": "Laho II",
+"duration": 180,
+"n": "Benin City street slang meets the African Giant, and both win.",
+"d": [
+"Seyi Vibez",
+"Asake",
+"Odumodublvck"
+]
+},
+{
+"id": "Y_NTooezadU",
+"a": "Tems",
+"s": "Love Me JeJe",
+"duration": 180,
+"n": "Tems gently flipping a 2000s classic into a love letter.",
+"d": [
+"Ayra Starr",
+"Jorja Smith",
+"Amaarae"
+]
+},
+{
+"id": "dulzKNE0Yww",
+"a": "Omah Lay",
+"s": "Moving",
+"duration": 180,
+"n": "Omah Lay at his moodiest: soft, sad and impossible to stop replaying.",
+"d": [
+"Tems",
+"Fireboy DML",
+"Bnxn"
+]
+},
+{
+"id": "ecIH-4RbbOk",
+"a": "Clipse",
+"s": "Chains & Whips (feat. Kendrick Lamar)",
+"duration": 180,
+"n": "Pusha T and Malice back together, with Kendrick riding shotgun.",
+"d": [
+"Run The Jewels",
+"Freddie Gibbs",
+"Boldy James"
+]
+},
+{
+"id": "I-5e_J3LWS8",
+"a": "Cardi B",
+"s": "AH HA",
+"duration": 180,
+"n": "Cardi doing what Cardi does: loud, funny and fearless.",
+"d": [
+"Megan Thee Stallion",
+"GloRilla",
+"Sexyy Red"
+]
+},
+{
+"id": "ljHdccyQbT4",
+"a": "Tyler, The Creator",
+"s": "SUGAR ON MY TONGUE",
+"duration": 180,
+"n": "Tyler goes full dance-floor, sweet and a little unhinged.",
+"d": [
+"Pharrell Williams",
+"Kaytranada",
+"Steve Lacy"
+]
+},
+{
+"id": "n7WAkWK7Tjw",
+"a": "Lil Baby & GloRilla",
+"s": "Redbone",
+"duration": 180,
+"n": "Two of the South's biggest rappers flirting with bad decisions.",
+"d": [
+"Megan Thee Stallion",
+"Sexyy Red",
+"Anycia"
+]
+},
+{
+"id": "k3OTpuNep_o",
+"a": "Freddie Gibbs & The Alchemist",
+"s": "A Thousand Mountains",
+"duration": 180,
+"n": "Gangsta Gibbs over Alchemist's dusty soul loops, pure craft.",
+"d": [
+"Boldy James",
+"Westside Gunn",
+"Roc Marciano"
+]
+},
+{
+"id": "yaCGMkxZv0k",
+"a": "Megan Thee Stallion",
+"s": "Whenever",
+"duration": 180,
+"n": "Hot Girl Meg setting the terms: she'll call you whenever.",
+"d": [
+"Cardi B",
+"Latto",
+"Flo Milli"
+]
+},
+{
+"id": "9ofUM-_3uQ4",
+"a": "Megan Thee Stallion",
+"s": "Thin Ice (Tina Tuesday Freestyle)",
+"duration": 180,
+"n": "Just Meg and a beat, rapping circles around everyone.",
+"d": [
+"Doechii",
+"Rico Nasty",
+"Monaleo"
+]
+},
+{
+"id": "3WHm6tfvKlk",
+"a": "Denzel Curry",
+"s": "RICKY",
+"duration": 180,
+"n": "Denzel Curry turning his dad's advice into a mosh pit.",
+"d": [
+"JID",
+"Kendrick Lamar",
+"Bktherula"
+]
+},
+{
+"id": "2fDzCWNS3ig",
+"a": "The Weeknd",
+"s": "Out of Time",
+"duration": 180,
+"n": "Bloody, heartbroken and gorgeous: the Weeknd at his most cinematic.",
+"d": [
+"Miguel",
+"Tame Impala",
+"Majid Jordan"
+]
+},
+{
+"id": "D37cL92JX0I",
+"a": "SahBabii",
+"s": "Viking",
+"duration": 180,
+"n": "Atlanta oddball rap, laid back and full of strange little hooks.",
+"d": [
+"Young Thug",
+"Lil Uzi Vert",
+"Bktherula"
+]
+},
+{
+"id": "o02SfGCE7FM",
+"a": "Meter",
+"s": "Watch Me Bleed",
+"duration": 180,
+"n": "A raw, heavy cut that hits like a bruise.",
+"d": [
+"Sleep Theory",
+"Bad Omens",
+"Dayseeker"
+]
+},
+{
+"id": "4OawAhaCrus",
+"a": "Sleep Theory",
+"s": "Giving In",
+"duration": 180,
+"n": "Memphis band mixing R&B hooks with metalcore weight.",
+"d": [
+"Bad Omens",
+"Sleep Token",
+"Spiritbox"
+]
+},
+{
+"id": "xWF2IuEO2nw",
+"a": "Polyphia",
+"s": "LET THERE BE LIGHT",
+"duration": 180,
+"n": "Guitar wizardry that plays like a hip-hop beat.",
+"d": [
+"Covet",
+"Chon",
+"Plini"
+]
 }
 ];
-const lineups=[[0, 132, 28, 153, 3, 22, 19, 150, 131, 31, 25, 35, 2, 170, 146, 40, 99, 133, 160, 173, 47, 134, 198, 166, 137, 60, 71, 201, 48, 82, 26, 138, 101, 135, 162, 45, 34, 112, 49, 148, 20, 155, 108, 139, 41, 23, 15, 63, 27, 80, 50, 168, 51, 141, 30, 140, 199, 202, 52, 143, 151, 149, 164, 144, 119, 102, 130, 116, 53, 46, 21, 68, 54, 204, 147, 89, 105, 197, 42, 33, 11, 90, 122, 44, 55, 113, 142, 91, 200, 159, 123, 158, 165, 93, 56, 174, 43, 203, 128, 169], [0, 95, 1, 3, 98, 97, 96, 2, 99, 47, 48, 101, 49, 108, 50, 110, 51, 115, 52, 119, 53, 120, 54, 122, 55, 123, 56, 128, 57, 132, 58, 133, 59, 134, 60, 61, 138, 62, 135, 139, 63, 140, 64, 141, 65, 143, 66, 144, 67, 182, 68, 183, 74, 187, 89, 188, 90, 199, 91, 202, 92, 93, 204, 94, 203], [4, 70, 5, 111, 6, 131, 7, 137, 41, 151, 42, 172, 43, 173, 45, 201, 46, 44, 174], [8, 71, 9, 72, 75, 11, 112, 10, 12, 113, 114, 69], [13, 124, 14, 146, 15, 16, 152, 147, 17, 153, 18, 85, 155, 156, 88, 154, 157, 116, 158, 86], [19, 198, 20, 199, 21, 200, 22, 201, 23, 202, 100, 106, 204, 197, 203], [24, 125, 25, 126, 26, 27, 127, 130, 142, 76, 150, 73, 77, 181, 78, 185, 79, 186, 192, 81, 193, 82, 80, 194, 83, 195, 84, 196, 102, 198, 118, 200], [28, 160, 29, 161, 162, 163, 87, 30, 164, 105, 165, 117, 31, 166, 129, 167, 148, 168, 149, 197, 159, 169], [32, 121, 34, 189, 35, 33, 190, 103, 191, 136], [36, 38, 37, 39], [107, 177, 109, 170, 179, 180, 175, 178, 171, 184, 176], [3, 77, 9, 92, 96, 11, 104, 10, 24, 107, 27, 112, 28, 114, 29, 117, 118, 38, 121, 31, 44, 122, 45, 123, 49, 125, 50, 126, 52, 145, 55, 175, 56, 177, 58, 181, 60, 186, 69, 189, 71, 192, 72, 193, 74, 196]];
+const lineups=[[0, 138, 18, 130, 27, 10, 149, 154, 40, 22, 98, 168, 145, 34, 100, 169, 111, 39, 201, 139, 163, 224, 2, 62, 24, 196, 41, 30, 47, 140, 107, 14, 142, 19, 199, 136, 164, 157, 33, 143, 25, 150, 118, 67, 42, 225, 121, 88, 20, 234, 165, 221, 122, 147, 26, 198, 44, 115, 152, 89, 127, 101, 112, 148, 203, 172, 29, 90, 131, 129, 205, 79, 132, 158, 43, 32, 21, 92, 167, 200, 133, 141, 146, 70, 197, 159, 59, 236, 45, 235, 137, 237, 202, 173, 104, 231, 134, 161, 81, 238], [0, 1, 97, 98, 100, 96, 2, 46, 47, 107, 48, 109, 49, 114, 50, 118, 51, 52, 121, 119, 53, 122, 54, 127, 55, 131, 56, 132, 57, 133, 58, 59, 137, 60, 134, 61, 138, 139, 62, 63, 140, 142, 64, 143, 65, 181, 66, 182, 67, 186, 73, 187, 88, 198, 89, 201, 90, 91, 203, 92, 202, 236, 93, 237, 94, 238, 257, 95], [3, 207, 4, 208, 5, 209, 6, 210, 40, 211, 41, 212, 42, 213, 214, 44, 215, 43, 45, 216, 69, 217, 110, 218, 130, 219, 136, 220, 150, 221, 171, 222, 172, 223, 259, 200, 260, 173, 206, 261], [7, 74, 8, 111, 112, 10, 113, 9, 11, 204, 234, 70, 68, 239, 71], [12, 145, 13, 14, 151, 15, 152, 146, 16, 153, 84, 155, 154, 156, 17, 87, 157, 115, 205, 85, 123, 235], [18, 201, 19, 20, 203, 21, 202, 216, 22, 217, 99, 218, 105, 219, 196, 220, 197, 221, 198, 222, 199, 223, 200, 224], [23, 149, 24, 180, 25, 184, 26, 185, 72, 191, 75, 192, 76, 193, 77, 194, 78, 195, 79, 197, 80, 81, 224, 82, 83, 199, 226, 225, 101, 227, 117, 228, 124, 229, 125, 230, 129, 126, 232, 141, 231], [27, 163, 28, 164, 165, 166, 86, 29, 167, 104, 168, 116, 30, 196, 128, 249, 147, 250, 148, 251, 253, 158, 159, 254, 160, 161, 256, 162, 255, 258], [31, 188, 33, 189, 34, 135, 190, 102, 233, 32, 120], [35, 37, 36, 38], [106, 183, 108, 169, 241, 240, 174, 243, 170, 242, 175, 244, 176, 246, 245, 178, 247, 179, 248, 177], [8, 103, 106, 10, 111, 9, 23, 113, 26, 116, 27, 117, 28, 120, 121, 37, 122, 30, 43, 124, 44, 125, 48, 144, 49, 174, 51, 176, 54, 180, 55, 185, 57, 188, 59, 191, 68, 192, 70, 195, 71, 229, 73, 237, 76, 248, 91, 252, 95, 257]];
