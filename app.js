@@ -4,7 +4,7 @@ const preview=!!window.TRBL_PLAYER;
 channels.push({name:'AFTER DARK'});
 const names=['Main','Pop','Rock','Indie','Country','Retro','R&B','Hip hop','Latin','DJx','Afrobeats','After Dark'],slugs=['main','pop','rock','indie','country','retro','rnb','hip-hop','latin','djx','afrobeats','after-dark'],AD=11;
 videos.forEach(v=>v.key=v.a+' — '+v.s);
-const epoch=Date.UTC(2026,0,1),isLate=()=>new Date().getHours()<5;
+const epoch=Date.UTC(2026,0,1),isLate=()=>{const d=new Date,m=d.getHours()*60+d.getMinutes();return m>=1379||m<300};
 // Shared schedule: everyone on a channel is at the same point in the same song.
 // Each time a channel's playlist comes around again it is reshuffled. The shuffle is
 // worked out from the channel and loop number, so every viewer still sees the same thing.
@@ -28,17 +28,19 @@ const search=q=>`<a class="pill" target="_blank" rel="noopener" href="https://op
 let finds=[];try{finds=JSON.parse(localStorage.getItem('trbl-finds')||'[]')}catch{}
 function toggle(k){finds=finds.includes(k)?finds.filter(x=>x!==k):[k,...finds];try{localStorage.setItem('trbl-finds',JSON.stringify(finds))}catch{}drawFinds();info();history6()}
 function drawFinds(){$('fc').textContent=finds.length;$('copy').hidden=!finds.length;$('flist').innerHTML=finds.map(f=>{const[a,s]=f.split(' — ');return `<div class="li"><div><b>${esc(s||a)}</b><span>${esc(s?a:'Artist')}</span></div><a class="pill" target="_blank" rel="noopener" href="https://open.spotify.com/search/${encodeURIComponent(f.replace(' — ',' '))}">Listen</a><button data-save="${esc(f)}" aria-label="Remove ${esc(f)}">Remove</button></div>`}).join('')||'<p class="sub">Nothing yet. Press Save when something grabs you.</p>'}
-// Night colors come on from midnight to 5am, or whenever someone is on After Dark.
-// The status changes every 20 minutes, with the time of day, or when someone taps it.
-let tap=0;function status(){const late=isLate()||S.ch===AD;document.body.classList.toggle('night',late);document.querySelector('meta[name=theme-color]').content=late?'#0d0726':'#0e0408';const h=new Date().getHours(),l=STATUSES[S.ch===AD||h<5?'late':h<12?'morning':h<17?'afternoon':'evening'],t=l[(Math.floor(Date.now()/12e5)+tap)%l.length];if($('line').textContent!==t)$('line').textContent=t}
+// Night colors come on from 10:59 PM to 5am, or whenever someone is on After Dark.
+// The status changes every hour, with the time of day, or when someone taps it.
+let tap=0;function status(){const late=isLate()||S.ch===AD;document.body.classList.toggle('night',late);document.querySelector('meta[name=theme-color]').content=late?'#0d0726':'#0e0408';const h=new Date().getHours(),l=STATUSES[late?'late':h<12?'morning':h<17?'afternoon':'evening'],t=l[(Math.floor(Date.now()/36e5)+tap)%l.length];if($('line').textContent!==t)$('line').textContent=t}
 $('tag').onclick=()=>{tap++;status()};
 function info(){const v=cur();status();$('chn').textContent=names[S.ch];$('chan').textContent='TRBL: '+names[S.ch]+(S.one?', featured':'');$('song').textContent=v.s;$('artist').textContent=v.a;$('note').textContent=v.n;const on=finds.includes(v.key);$('save').textContent=on?'Saved':'Save this song';
   $('deep').innerHTML=v.d.map((n,i)=>`<li><button data-name="${esc(n)}">${esc(n)}<small>${['Close match','Further out','Deep cut'][i]}</small></button></li>`).join('');
   icon('play',S.paused?'play':'pause',S.paused?'Play':'Pause');icon('snd',S.muted?'off':'on',S.muted?'Turn sound on':'Mute',S.muted);$('snd').classList.toggle('hot',S.muted);$('golive').hidden=!S.one&&!S.behind;
   document.querySelectorAll('[data-ch]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.ch===S.ch))}
 function load(id,at){S.gen++;S.played=false;S.paused=false;info();S.p?.loadVideoById?.({videoId:id,startSeconds:at});const g=S.gen;setTimeout(()=>{if(g===S.gen&&!S.played&&!S.paused&&S.p?.getPlayerState?.()===5)S.p.playVideo()},1500)}
-function tune(ch,hash=true){S.ch=ch;S.one=null;S.behind=false;S.err=0;const a=onAir(ch);S.k=a.k;S.l=a.l;S.c=a.c;load(a.v.id,a.at);history6();if(hash)history.replaceState(null,'','#channel-'+slugs[ch])}
-function advance(){if(S.one)return tune(S.ch);if(S.ch===AD&&!isLate()&&!preview)return tune(0);if(++S.k>=S.l.length){S.c++;S.l=order(S.ch,S.c);S.k=0}load(cur().id,0);history6()}
+function tune(ch,hash=true){S.peek=false;S.ch=ch;S.one=null;S.behind=false;S.err=0;const a=onAir(ch);S.k=a.k;S.l=a.l;S.c=a.c;load(a.v.id,a.at);history6();if(hash)history.replaceState(null,'','#channel-'+slugs[ch])}
+function advance(){if(S.one)return tune(S.ch);if(S.ch===AD&&!isLate()&&!preview&&!S.peek)return tune(0);if(++S.k>=S.l.length){S.c++;S.l=order(S.ch,S.c);S.k=0}load(cur().id,0);history6()}
+// Sneak a look: before 10:59 PM, After Dark plays for 90 seconds, then the TV goes back to Main.
+let peekT;function peek(){clearTimeout(peekT);tune(AD);S.peek=true;history6();up();say('Sneak peek: 90 seconds of After Dark. It opens for real at 10:59 PM.');peekT=setTimeout(()=>{if(S.ch===AD&&!isLate()){S.peek=false;tune(0);say('That was a taste. After Dark opens at 10:59 PM.')}},90000)}
 function feature(v,ch){S.ch=ch;S.one=v;S.behind=false;load(v.id,0);history6();up()}
 const up=()=>$('live').scrollIntoView();
 
@@ -71,10 +73,10 @@ $('mrow').innerHTML=M.map((m,i)=>`<button class="mood" data-mood="${i}" title="$
 const why={};lineups.slice(1,11).forEach((l,c)=>l.forEach(i=>videos[i].d.forEach((n,lv)=>{(why[n]||={v:videos[i],c:c+1,lv})})));
 let fil=0;function wall(){$('fil').innerHTML=['Mixed',...names.slice(1,11)].map((n,i)=>`<button data-fil="${i}" aria-pressed="${i===fil}">${esc(n)}</button>`).join('');const on=new Set(videos.flatMap(v=>v.a.toLowerCase().split(/, | & /))),all=Object.keys(why).filter(n=>!on.has(n.toLowerCase())),pick=fil?all.filter(n=>why[n].c===fil).slice(0,36):[1,2,3,4,5,6,7,8,9,10].flatMap(c=>all.filter(n=>why[n].c===c).slice(0,3));if(!fil)pick.sort((a,b)=>(a.length*7+a.charCodeAt(1))%11-(b.length*7+b.charCodeAt(1))%11);$('wall').innerHTML=pick.map(n=>`<button data-name="${esc(n)}">${esc(n)}</button>`).join('')}
 
-let sig='';function guide(){const A=names.map((_,i)=>onAir(i)),k=A.map(a=>a.c+'.'+a.k).join()+isLate();if(k!==sig){sig=k;$('rows').innerHTML=A.map((a,i)=>{const shut=i===AD&&!isLate();return `<button class="g" data-ch="${i}" aria-pressed="${i===S.ch}"><span class="c">${esc(names[i])}</span><span class="s">${shut?'Opens at midnight':esc(a.v.a+' — '+a.v.s)}<span class="bar"${shut?' hidden':''}><i></i></span></span><span class="n">${shut?'Midnight to 5am, your time':'Next: '+esc(a.next.a+' — '+a.next.s)}</span><span class="t"></span></button>`}).join('')}
+let sig='';function guide(){const A=names.map((_,i)=>onAir(i)),k=A.map(a=>a.c+'.'+a.k).join()+isLate();if(k!==sig){sig=k;$('rows').innerHTML=A.map((a,i)=>{const shut=i===AD&&!isLate();return `<button class="g" data-ch="${i}" aria-pressed="${i===S.ch}"><span class="c">${esc(names[i])}</span><span class="s">${shut?'Opens at 10:59 PM':esc(a.v.a+' — '+a.v.s)}<span class="bar"${shut?' hidden':''}><i></i></span></span><span class="n">${shut?'10:59 PM to 5am, your time':'Next: '+esc(a.next.a+' — '+a.next.s)}</span><span class="t"></span></button>`}).join('')}
   document.querySelectorAll('.g').forEach((r,i)=>{const a=A[i];r.querySelector('i').style.width=a.at/a.v.duration*100+'%';r.querySelector('.t').textContent=i===AD&&!isLate()?'':Math.max(1,Math.round(a.left/60))+' min left'});
-  const d=new Date,m=1440-d.getHours()*60-d.getMinutes();$('adwhen').textContent=isLate()?'You’re in TRBL now. On until 5am.':'Starts in '+(m>=60?Math.floor(m/60)+' hr ':'')+m%60+' min';$('adgo').textContent=isLate()?'Go After Dark':preview?'Sneak a look':'Open the guide'}
-function history6(){$('pch').textContent='TRBL: '+names[S.ch];let t=Date.now(),h='';const shut=S.ch===AD&&!isLate()&&!preview;for(let i=0;i<6&&!shut;i++){const a=onAir(S.ch,t);t-=(a.at+1)*1000;const b=onAir(S.ch,t),st=t-b.at*1000;h+=`<div class="li"><div><b>${esc(b.v.s)}</b><span>${esc(b.v.a)}, ${new Date(st).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}</span></div><button data-save="${esc(b.v.key)}">${finds.includes(b.v.key)?'Saved':'Save'}</button></div>`;t=st+1000}$('past').innerHTML=h}
+  const d=new Date,m=(1379-d.getHours()*60-d.getMinutes()+1440)%1440;$('adwhen').textContent=isLate()?'You’re in TRBL now. On until 5am.':'Starts in '+(m>=60?Math.floor(m/60)+' hr ':'')+m%60+' min';$('adgo').textContent=isLate()?'Go After Dark':'Sneak a look'}
+function history6(){$('pch').textContent='TRBL: '+names[S.ch];let t=Date.now(),h='';const shut=S.ch===AD&&!isLate()&&!preview&&!S.peek;for(let i=0;i<6&&!shut;i++){const a=onAir(S.ch,t);t-=(a.at+1)*1000;const b=onAir(S.ch,t),st=t-b.at*1000;h+=`<div class="li"><div><b>${esc(b.v.s)}</b><span>${esc(b.v.a)}, ${new Date(st).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}</span></div><button data-save="${esc(b.v.key)}">${finds.includes(b.v.key)?'Saved':'Save'}</button></div>`;t=st+1000}$('past').innerHTML=h}
 // Featured: artists with 2027 (69th) Grammy nominations.
 const F=['raye','olivia-dean','bruno-mars','olivia-rodrigo','taylor-swift','ariana-grande','tame-impala-dracula','lainey-wilson-2027','victoria-monet'];
 $('post').innerHTML=F.map((s,i)=>{const a=artists.find(x=>x.slug===s);return `<button data-art="${i}"><img src="${a.img||`${s}.jpg`}" alt="${esc(a.name)}" loading="lazy" onerror="if(this.src.includes('maxres'))this.src=this.src.replace('maxresdefault','hqdefault')" onload="if(this.naturalWidth<200&&this.src.includes('maxres'))this.src=this.src.replace('maxresdefault','hqdefault')"><span>${esc(a.name)}<small>Watch ${esc(a.track)}</small></span></button>`}).join('');
@@ -89,7 +91,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   else if(d.mood){const o=M[d.mood][1];tune(o[Math.floor(Math.random()*o.length)]);up()}
   else if(d.art){const a=artists.find(x=>x.slug===F[d.art]);feature(videos.find(v=>v.id===a.video),a.channel)}
   else if(b.id==='rand'){let c;do c=1+Math.floor(Math.random()*10);while(c===S.ch);tune(c)}
-  else if(b.id==='adgo'){if(isLate()||preview){tune(AD);up()}else $('guide').scrollIntoView()}});
+  else if(b.id==='adgo'){if(isLate()||preview){tune(AD);up()}else{peek()}}});
 const st=$('stage');let big=false;const isBig=()=>big||document.fullscreenElement===st;function sync(){st.classList.toggle('big',isBig());document.body.classList.toggle('full',big);icon('full',isBig()?'out':'in',isBig()?'Exit full screen':'Full screen')}
 $('full').onclick=async()=>{if(big){big=false;return sync()}if(document.fullscreenElement)return document.exitFullscreen();try{await st.requestFullscreen()}catch{big=true;sync()}};document.addEventListener('fullscreenchange',sync);
 // "Watch on TV" steps. Opens by itself from a link ending in #tv.
@@ -103,7 +105,7 @@ let tvr=false,tvlive=false;function tvtab(k){$('tvt').innerHTML=Object.keys(TV).
 function tvopen(){const u=navigator.userAgent;tvtab(/TV|Tizen|Web0S|AFT/.test(u)?'TV browser':/iPhone|iPad|iPod/.test(u)||/Mac/.test(u)&&navigator.maxTouchPoints>1?'iPhone':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':'PC');tvr=S.p&&!S.paused;tvlive=!S.one&&!S.behind;if(tvr)S.p.pauseVideo();tvd.showModal()}
 $('tv').onclick=tvopen;$('tvx').onclick=()=>tvd.close();$('tvt').onclick=e=>{const k=e.target.dataset.tv;if(k){tvtab(k);$('tvt').querySelector('[aria-pressed=true]').focus()}};
 $('tvgo').onclick=()=>{tvd.close();if(!isBig())$('full').click()};tvd.addEventListener('click',e=>{if(e.target===tvd)tvd.close()});tvd.addEventListener('close',()=>{if(tvr)tvlive?tune(S.ch,false):S.p.playVideo();tvr=false;if(location.hash==='#tv')history.replaceState(null,'','#channel-'+slugs[S.ch])});
-// Channel up and down. After Dark is skipped until midnight.
+// Channel up and down. After Dark is skipped until 10:59 PM.
 function step(d){const n=isLate()||preview?12:11;tune((S.ch+d+n)%n)}
 $('chu').onclick=()=>step(1);$('chd').onclick=()=>step(-1);
 document.addEventListener('keydown',e=>{if(dlg.open||tvd.open)return;if(e.key==='Escape'&&big){big=false;return sync()}if(!(isBig()||$('remote').contains(document.activeElement)))return;const d={ArrowUp:-1,ArrowLeft:-1,ArrowDown:1,ArrowRight:1}[e.key];if(!d)return;e.preventDefault();step(d);$('remote').querySelector(`[data-ch="${S.ch}"]`).focus()});
