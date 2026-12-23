@@ -7,9 +7,9 @@ const videos=[
 "duration": 202,
 "n": "A disco groove for someone who's doing fine, thanks.",
 "d": [
-"MUNA",
-"The Japanese House",
-"Miya Folick"
+"Dua Lipa",
+"Kesha",
+"Jessie Ware"
 ]
 },
 {
@@ -43,7 +43,7 @@ const videos=[
 "duration": 271,
 "n": "A standoff that keeps tightening until the room turns red.",
 "d": [
-"Quicksand",
+"Queens of the Stone Age",
 "Hot Water Music",
 "Failure"
 ]
@@ -79,9 +79,9 @@ const videos=[
 "duration": 290,
 "n": "Directed by Michel Gondry, and it plays like a fever dream.",
 "d": [
+"Weezer",
 "Sunny Day Real Estate",
-"Jawbox",
-"Failure"
+"Jawbox"
 ]
 },
 {
@@ -403,9 +403,9 @@ const videos=[
 "duration": 282,
 "n": "The slow build that took La Perla, Puerto Rico to the whole world.",
 "d": [
-"Rawayana",
-"Monsieur Periné",
-"iLe"
+"Enrique Iglesias",
+"Sebastián Yatra",
+"Rawayana"
 ]
 },
 {
@@ -415,9 +415,9 @@ const videos=[
 "duration": 186,
 "n": "A Colombian and a French producer walk into a club.",
 "d": [
+"Maluma",
 "Bomba Estéreo",
-"Lido Pimienta",
-"Dengue Dengue Dengue"
+"Lido Pimienta"
 ]
 },
 {
@@ -740,8 +740,8 @@ const videos=[
 "n": "A break-up, handled entirely with choreography.",
 "d": [
 "Tinashe",
-"Tiana Major9",
-"Jorja Smith"
+"Sabrina Carpenter",
+"Addison Rae"
 ]
 },
 {
@@ -955,7 +955,7 @@ const videos=[
 "duration": 312,
 "n": "Tenderness from two people who don't hand it out often.",
 "d": [
-"Elmiene",
+"Brent Faiyaz",
 "Mereba",
 "Smino"
 ]
@@ -1063,9 +1063,9 @@ const videos=[
 "duration": 239,
 "n": "Feathers, footlights and Shakespeare, with a happier ending.",
 "d": [
+"Gracie Abrams",
 "The Last Dinner Party",
-"Lucius",
-"Suki Waterhouse"
+"Lucius"
 ]
 },
 {
@@ -1075,9 +1075,9 @@ const videos=[
 "duration": 187,
 "n": "A huge chorus about a very simple thing.",
 "d": [
+"Benson Boone",
 "Dermot Kennedy",
-"Matt Maeson",
-"Leif Vollebekk"
+"Matt Maeson"
 ]
 },
 {
@@ -1123,8 +1123,8 @@ const videos=[
 "duration": 207,
 "n": "Stomp-and-clap folk with its heart wide open.",
 "d": [
-"Michael Kiwanuka",
-"Jake Isaac",
+"Noah Kahan",
+"Dermot Kennedy",
 "Bear's Den"
 ]
 },
@@ -1135,7 +1135,7 @@ const videos=[
 "duration": 270,
 "n": "A dance battle from the inside of a nightmare.",
 "d": [
-"Rebecca Black",
+"Charli xcx",
 "Cobrah",
 "Boy Harsher"
 ]
@@ -1376,8 +1376,8 @@ const videos=[
 "n": "A telenovela with a dance break.",
 "d": [
 "XG",
-"Boys World",
-"Young Miko"
+"LE SSERAFIM",
+"Boys World"
 ]
 },
 {
@@ -2287,9 +2287,9 @@ const videos=[
 "duration": 160,
 "n": "Brazilian funk swagger with a hook that won't leave.",
 "d": [
-"Anitta",
+"Ana Castela",
 "MC Ryan SP",
-"Luan Pereira"
+"Gusttavo Lima"
 ]
 },
 {
@@ -2792,7 +2792,7 @@ const videos=[
 "n": "Two of R&B's best voices with a live band behind them.",
 "d": [
 "Teyana Taylor",
-"Muni Long",
+"Ari Lennox",
 "The Paradox"
 ]
 },
@@ -2815,9 +2815,9 @@ const videos=[
 "duration": 207,
 "n": "Opera, techno and a whole orchestra following ROSALÍA through her errands.",
 "d": [
-"Björk",
 "FKA twigs",
-"Arca"
+"Arca",
+"Caroline Polachek"
 ]
 },
 {
@@ -3596,8 +3596,8 @@ const videos=[
 "n": "Bay Area cruising with Jhené on the hook.",
 "d": [
 "Curren$y",
-"Jhené Aiko",
-"The Alchemist"
+"The Alchemist",
+"Dom Kennedy"
 ]
 },
 {
@@ -3607,9 +3607,9 @@ const videos=[
 "duration": 234,
 "n": "The king of reggaeton and the king of salsa, side by side.",
 "d": [
-"Marc Anthony",
 "Gilberto Santa Rosa",
-"Victor Manuelle"
+"Victor Manuelle",
+"Romeo Santos"
 ]
 },
 {
@@ -3729,7 +3729,7 @@ const videos=[
 "d": [
 "Ángela Aguilar",
 "Carín León",
-"Los Bukis"
+"Pepe Aguilar"
 ]
 },
 {
@@ -3775,9 +3775,9 @@ const videos=[
 "duration": 227,
 "n": "Shakira hands the mic to Colombia's rising star.",
 "d": [
-"Beéle",
 "Manuel Turizo",
-"Ryan Castro"
+"Ryan Castro",
+"Blessd"
 ]
 },
 {
@@ -4087,8 +4087,8 @@ const videos=[
 "duration": 199,
 "n": "Two queens of the dance floor, all hips.",
 "d": [
-"Tyla",
 "Ayra Starr",
+"Amaarae",
 "Uncle Waffles"
 ]
 },
@@ -4099,9 +4099,9 @@ const videos=[
 "duration": 180,
 "n": "The Ghana-meets-Jamaica dancehall smash.",
 "d": [
-"Shenseea",
-"Skillibeng",
-"Spice"
+"Spice",
+"Valiant",
+"Jada Kingdom"
 ]
 },
 {
@@ -4399,7 +4399,7 @@ const videos=[
 "duration": 280,
 "n": "Heartbreak at a ski chalet. Peak 80s.",
 "d": [
-"George Michael",
+"Culture Club",
 "Pet Shop Boys",
 "Erasure"
 ]
@@ -4411,7 +4411,7 @@ const videos=[
 "duration": 243,
 "n": "The bittersweet one. Christmas Eve, New York.",
 "d": [
-"Shane MacGowan",
+"The Waterboys",
 "Flogging Molly",
 "Dropkick Murphys"
 ]
@@ -4435,9 +4435,9 @@ const videos=[
 "duration": 305,
 "n": "Peak 90s R&B harmony, by the fire.",
 "d": [
-"Brian McKnight",
 "Jagged Edge",
-"After 7"
+"After 7",
+"Shai"
 ]
 },
 {
@@ -4496,7 +4496,7 @@ const videos=[
 "n": "The one every 2011 kid knows by heart.",
 "d": [
 "Jonas Brothers",
-"Jacob Sartorius",
+"Shawn Mendes",
 "Dan + Shay"
 ]
 },
@@ -4567,9 +4567,9 @@ const videos=[
 "duration": 235,
 "n": "Mustaches, tinsel and a full 80s shrug.",
 "d": [
-"Hall & Oates",
 "Christopher Cross",
-"Michael McDonald"
+"Michael McDonald",
+"Kenny Loggins"
 ]
 },
 {
@@ -4580,8 +4580,8 @@ const videos=[
 "n": "Country gospel for Christmas Eve.",
 "d": [
 "Lauren Daigle",
-"Josh Turner",
-"Zach Williams"
+"Zach Williams",
+"Carrie Underwood"
 ]
 },
 {
@@ -4651,9 +4651,9 @@ const videos=[
 "duration": 281,
 "n": "Two legends, one quiet carol.",
 "d": [
-"The Judds",
 "Dolly Parton",
-"Trisha Yearwood"
+"Trisha Yearwood",
+"Reba McEntire"
 ]
 },
 {
@@ -4676,8 +4676,8 @@ const videos=[
 "n": "The sound of December, officially.",
 "d": [
 "Harry Connick Jr.",
-"Michael Bublé",
-"Gregory Porter"
+"Gregory Porter",
+"Jamie Cullum"
 ]
 },
 {
@@ -4723,9 +4723,9 @@ const videos=[
 "duration": 225,
 "n": "A hopeful duet across generations.",
 "d": [
-"Andra Day",
 "Leon Bridges",
-"Lalah Hathaway"
+"Lalah Hathaway",
+"Corinne Bailey Rae"
 ]
 },
 {
