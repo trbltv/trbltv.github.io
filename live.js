@@ -11,17 +11,27 @@ const config = {
   appId: '1:260550414669:web:dae6bc0d5980b4263fa704'
 };
 
+// Add ?check to the address (trbltv.github.io/?check) to see each step on screen.
+const CHECK = /[?&]check/.test(location.search);
+let step = 'starting';
+const box = CHECK ? Object.assign(document.createElement('pre'), { style: 'position:fixed;left:8px;right:8px;bottom:8px;z-index:200;margin:0;padding:12px 14px;border-radius:16px;background:#000c;color:#9f9;font:13px/1.4 monospace;white-space:pre-wrap' }) : null;
+const log = t => { step = t; if (box) { box.textContent += (box.textContent ? '\n' : '') + t; document.body.appendChild(box) } };
 (async () => {
   const T = window.trblLive;
+  log('1. Site script found: ' + (T ? 'yes' : 'NO'));
   if (!T) return;
   const [{ initializeApp }, A, D] = await Promise.all([
     import(G + 'firebase-app.js'), import(G + 'firebase-auth.js'), import(G + 'firebase-database.js')
   ]);
+  log('2. Firebase loaded');
   const app = initializeApp(config), auth = A.getAuth(app), db = D.getDatabase(app);
   const user = await new Promise((ok, no) => {
     const stop = A.onAuthStateChanged(auth, u => { if (u) { stop(); ok(u) } }, no);
     A.signInAnonymously(auth).catch(no);
+    setTimeout(() => no(new Error('sign-in timed out')), 15000);
   });
+  log('3. Anonymous sign-in OK');
+  await D.get(D.ref(db, 'presence/main')).then(() => log('4. Database read OK'), e => { throw e });
   const uid = user.uid;
 
   // Requests save straight to the Firebase list (only the owner can read them in the console).
@@ -66,4 +76,5 @@ const config = {
   });
   if (window.trblNow) { const n = window.trblNow(); if (n) dispatchEvent(new CustomEvent('trbl:now', { detail: n })) }
   T.ready();
-})().catch(err => console.warn('TRBL live features are off:', err && err.message));
+  log('5. Live features on ✔');
+})().catch(err => { const m = (err && (err.code || err.message)) || String(err); log('✖ Stopped at: ' + step + '\n   ' + m); console.warn('TRBL live features are off:', m) });
