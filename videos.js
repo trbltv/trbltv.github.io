@@ -1189,7 +1189,7 @@ const videos=[
 ]
 },
 {
-"id": "u6jk9HS-0YQ",
+"id": "SQTw0sW1dYs",
 "a": "Britney Spears",
 "s": "Overprotected (Darkchild Remix)",
 "duration": 215,
@@ -4031,7 +4031,343 @@ const videos=[
 "Howie Day",
 "Gavin DeGraw"
 ]
+},
+{
+"id": "odeQgez_Mj4",
+"a": "Olamide",
+"s": "Jaiye (feat. FOLA)",
+"duration": 180,
+"n": "Olamide and FOLA turn up a carefree enjoy-life anthem.",
+"d": [
+"Asake",
+"Fireboy DML",
+"Shallipopi"
+]
+},
+{
+"id": "Z3Zvr_oZ2Q8",
+"a": "Victony",
+"s": "FRE$H",
+"duration": 180,
+"n": "Victony at his smoothest and most stylish.",
+"d": [
+"Omah Lay",
+"Fireboy DML",
+"Lojay"
+]
+},
+{
+"id": "NgeeXzljuPY",
+"a": "Amaarae",
+"s": "S.M.O.",
+"duration": 180,
+"n": "Ghana's Amaarae, breathy and provocative.",
+"d": [
+"Tems",
+"Ayra Starr",
+"Moonchild Sanelly"
+]
+},
+{
+"id": "exWApatAdXc",
+"a": "Mr Eazi & MOLIY",
+"s": "Comfort",
+"duration": 180,
+"n": "Easygoing Afropop warmth from Mr Eazi and MOLIY.",
+"d": [
+"Joeboy",
+"Tems",
+"Tiwa Savage"
+]
+},
+{
+"id": "vfqohgz5VmQ",
+"a": "MOLIY & Tyla",
+"s": "BODY GO",
+"duration": 199,
+"n": "Two queens of the dance floor, all hips.",
+"d": [
+"Tyla",
+"Ayra Starr",
+"Uncle Waffles"
+]
+},
+{
+"id": "UjBhbMMgLzc",
+"a": "MOLIY, Shenseea, Skillibeng & Silent Addy",
+"s": "Shake It To The Max (Fly) (Remix)",
+"duration": 180,
+"n": "The Ghana-meets-Jamaica dancehall smash.",
+"d": [
+"Shenseea",
+"Skillibeng",
+"Spice"
+]
+},
+{
+"id": "ARtrZET7XSA",
+"a": "Rema",
+"s": "Oh No",
+"duration": 197,
+"n": "Rema's Afro-rave energy, turned all the way up.",
+"d": [
+"Ayra Starr",
+"Asake",
+"Crayon"
+]
+},
+{
+"id": "7QN49z7R8v0",
+"a": "Mckenna Grace",
+"s": "Half Alive (From The Hunger Games: Sunrise on the Reaping)",
+"duration": 180,
+"n": "A raw pop-punk cry from the new Hunger Games album.",
+"d": [
+"Olivia Rodrigo",
+"Avril Lavigne",
+"Pinkshift"
+]
+},
+{
+"id": "qiUZ-FzbZEo",
+"a": "Evanescence",
+"s": "Fight Like A Girl (feat. K.Flay)",
+"duration": 211,
+"n": "Amy Lee and K.Flay, heavy and defiant.",
+"d": [
+"Halestorm",
+"Spiritbox",
+"K.Flay"
+]
+},
+{
+"id": "fE6w_LdkFHg",
+"a": "Skillet",
+"s": "Scream",
+"duration": 207,
+"n": "Arena-size hard rock built for screaming along.",
+"d": [
+"Three Days Grace",
+"Breaking Benjamin",
+"Starset"
+]
+},
+{
+"id": "87jHjVWr2jE",
+"a": "Mammoth",
+"s": "Same Old Song",
+"duration": 273,
+"n": "Wolfgang Van Halen's band, all big riffs and bigger hooks.",
+"d": [
+"Foo Fighters",
+"Alter Bridge",
+"Royal Blood"
+]
+},
+{
+"id": "H2PYtvIYDHE",
+"a": "I Prevail",
+"s": "There's Fear In Letting Go",
+"duration": 180,
+"n": "Metalcore heartbreak with a soaring chorus.",
+"d": [
+"Bad Omens",
+"Bring Me The Horizon",
+"Fit For A King"
+]
+},
+{
+"id": "8BMXHQg9WqE",
+"a": "I Prevail",
+"s": "Bad Things",
+"duration": 180,
+"n": "Pure metalcore fury from Trauma.",
+"d": [
+"Wage War",
+"Of Mice & Men",
+"Dayseeker"
+]
+},
+{
+"id": "cFwCpvdO9Fw",
+"a": "Papa Roach",
+"s": "EVEN IF IT KILLS ME",
+"duration": 222,
+"n": "Papa Roach still swinging for the rafters.",
+"d": [
+"Falling In Reverse",
+"Bad Omens",
+"Ice Nine Kills"
+]
+},
+{
+"id": "4xq5QzNG-m8",
+"a": "Bad Omens",
+"s": "Dying To Love",
+"duration": 273,
+"n": "Dark, cinematic and crushing.",
+"d": [
+"Sleep Token",
+"Spiritbox",
+"Imminence"
+]
+},
+{
+"id": "trinU3VD1Zo",
+"a": "Chevelle",
+"s": "The Red",
+"duration": 253,
+"n": "Early-2000s alt-metal rage, still red hot.",
+"d": [
+"Breaking Benjamin",
+"Deftones",
+"Taproot"
+]
+},
+{
+"id": "7QU1nvuxaMA",
+"a": "Audioslave",
+"s": "Like a Stone",
+"duration": 302,
+"n": "Chris Cornell's haunting voice over Tom Morello's guitar.",
+"d": [
+"Soundgarden",
+"Rage Against the Machine",
+"Temple of the Dog"
+]
+},
+{
+"id": "7LZ1ojItBIk",
+"a": "From Ashes To New",
+"s": "Forever",
+"duration": 228,
+"n": "Rap-rock and metalcore, the modern way.",
+"d": [
+"Linkin Park",
+"Starset",
+"Hollywood Undead"
+]
+},
+{
+"id": "pBnQw6t12u4",
+"a": "Halestorm",
+"s": "Darkness Always Wins",
+"duration": 290,
+"n": "Lzzy Hale's voice against the dark.",
+"d": [
+"Evanescence",
+"The Pretty Reckless",
+"The Warning"
+]
+},
+{
+"id": "xJJsoquu70o",
+"a": "Puddle Of Mudd",
+"s": "Blurry",
+"duration": 258,
+"n": "The 2001 post-grunge smash.",
+"d": [
+"Nickelback",
+"Creed",
+"Staind"
+]
+},
+{
+"id": "TlOy0XbFVlM",
+"a": "The Warning",
+"s": "CHOKE",
+"duration": 234,
+"n": "Three sisters from Monterrey, sharp and furious.",
+"d": [
+"Halestorm",
+"Royal Blood",
+"Nova Twins"
+]
+},
+{
+"id": "OSye8OO5TkM",
+"a": "Hozier",
+"s": "Movement",
+"duration": 236,
+"n": "Hozier at his most sensual and hypnotic, with dancer Sergei Polunin.",
+"d": [
+"Bon Iver",
+"Florence + The Machine",
+"Novo Amor"
+]
+},
+{
+"id": "_UwWYtLWEZg",
+"a": "Sleeping With Sirens",
+"s": "If You Can't Hang",
+"duration": 251,
+"n": "The 2011 post-hardcore anthem.",
+"d": [
+"Pierce The Veil",
+"Of Mice & Men",
+"Black Veil Brides"
+]
+},
+{
+"id": "hU-gnl8WLP0",
+"a": "Phoebe Bridgers",
+"s": "I Can't Wait",
+"duration": 224,
+"n": "Phoebe's aching, wry voice, back with a slow-burn countdown.",
+"d": [
+"Julien Baker",
+"Lucy Dacus",
+"Bright Eyes"
+]
+},
+{
+"id": "MdBu21i9aEE",
+"a": "Julien Baker",
+"s": "Appointments",
+"duration": 275,
+"n": "A quiet, devastating song about hoping anyway.",
+"d": [
+"Phoebe Bridgers",
+"Lucy Dacus",
+"Soccer Mommy"
+]
+},
+{
+"id": "bWAOkg2i6_g",
+"a": "Julien Baker",
+"s": "Faith Healer",
+"duration": 185,
+"n": "Julien Baker plugs in and turns up.",
+"d": [
+"Snail Mail",
+"Big Thief",
+"Hand Habits"
+]
+},
+{
+"id": "a90_cjTF770",
+"a": "Lucy Dacus",
+"s": "Best Guess",
+"duration": 245,
+"n": "A tender, cinematic love song from boygenius's storyteller.",
+"d": [
+"Phoebe Bridgers",
+"Clairo",
+"Adrianne Lenker"
+]
+},
+{
+"id": "tOpWqWK0q4U",
+"a": "Brandi Carlile",
+"s": "Right On Time",
+"duration": 214,
+"n": "A powerhouse voice cracking wide open.",
+"d": [
+"Sara Bareilles",
+"Maren Morris",
+"The Highwomen"
+]
 }
 ];
-const lineups=[[0, 117, 25, 135, 107, 171, 112, 142, 27, 59, 47, 70, 130, 148, 14, 62, 33, 124, 118, 143, 79, 67, 119, 68, 10, 198, 99, 29, 88, 122, 159, 150, 131, 89, 83, 173, 132, 146, 136, 311, 30, 90, 60, 280, 140, 164, 172, 91, 115, 92], [0, 97, 1, 98, 100, 39, 107, 2, 46, 109, 47, 114, 48, 118, 49, 119, 121, 51, 122, 52, 50, 127, 53, 131, 54, 132, 55, 133, 56, 57, 137, 58, 134, 138, 139, 60, 140, 142, 59, 62, 143, 61, 63, 144, 64, 182, 65, 183, 66, 187, 67, 188, 73, 199, 88, 202, 89, 90, 204, 91, 203, 237, 92, 238, 93, 239, 94, 258, 334, 96, 95, 335], [3, 209, 4, 210, 5, 211, 6, 212, 40, 213, 41, 214, 42, 215, 216, 44, 217, 43, 45, 218, 69, 219, 110, 220, 130, 221, 151, 222, 172, 223, 173, 224, 260, 201, 261, 174, 207, 262, 208], [7, 111, 8, 112, 113, 10, 136, 9, 11, 205, 235, 70, 68, 240, 71, 280, 74, 282], [12, 147, 152, 14, 153, 15, 13, 154, 16, 156, 84, 155, 17, 157, 158, 87, 206, 85, 115, 236, 123, 333, 146], [18, 265, 19, 20, 267, 21, 266, 22, 269, 268, 39, 270, 99, 271, 105, 272, 197, 273, 198, 274, 199, 275, 200, 276, 201, 294, 202, 312, 319, 204, 217, 203, 321, 320, 218, 219, 326, 322, 220, 221, 328, 327, 222, 329, 223, 334, 224, 225, 335], [23, 230, 24, 231, 25, 26, 233, 72, 232, 263, 75, 265, 76, 77, 267, 78, 266, 79, 269, 268, 80, 270, 81, 271, 82, 272, 83, 273, 101, 274, 117, 275, 124, 276, 125, 283, 284, 126, 129, 286, 141, 287, 150, 288, 181, 289, 185, 186, 291, 192, 290, 292, 193, 293, 194, 294, 195, 295, 196, 198, 321, 200, 296, 225, 227, 322, 326, 228, 226, 229, 323, 327, 324], [27, 168, 28, 169, 197, 250, 86, 29, 251, 104, 252, 116, 30, 254, 128, 255, 148, 149, 257, 259, 256, 159, 160, 281, 161, 298, 162, 299, 164, 325, 165, 328, 166, 329, 167], [31, 304, 33, 306, 34, 32, 305, 307, 102, 308, 309, 135, 189, 120, 190, 310, 312, 191, 234, 300, 311, 313, 315, 317, 301, 302, 314, 303, 318, 316], [35, 277, 36, 278, 37, 279, 38, 331, 264, 332], [106, 242, 108, 170, 244, 245, 243, 175, 171, 176, 247, 246, 177, 248, 249, 179, 178, 285, 180, 297, 184, 330, 241], [23, 241, 24, 242, 26, 72, 248, 75, 243, 249, 76, 253, 77, 256, 79, 263, 80, 264, 81, 265, 82, 103, 267, 106, 266, 117, 269, 268, 124, 270, 125, 271, 272, 126, 129, 273, 145, 274, 163, 275, 170, 276, 277, 175, 283, 171, 176, 284, 177, 285, 180, 286, 181, 287, 184, 288, 185, 289, 186, 192, 291, 193, 290, 292, 194, 293, 196, 294, 198, 295, 228, 230, 297, 231, 296, 322, 326, 233, 232, 330]];
+const lineups=[[0, 115, 107, 117, 25, 135, 142, 136, 27, 68, 47, 148, 114, 59, 14, 62, 33, 124, 118, 143, 79, 67, 119, 112, 10, 198, 99, 29, 70, 122, 159, 150, 131, 88, 83, 146, 132, 311, 139, 89, 280, 90, 30, 60, 164, 130, 140, 91, 173, 92], [0, 97, 1, 98, 100, 39, 107, 2, 46, 109, 47, 114, 48, 118, 49, 119, 121, 51, 122, 52, 50, 127, 53, 131, 54, 132, 55, 133, 56, 57, 137, 58, 134, 138, 139, 60, 140, 142, 59, 62, 143, 61, 63, 144, 64, 182, 65, 183, 66, 187, 67, 188, 70, 199, 73, 202, 88, 89, 204, 90, 203, 237, 91, 238, 92, 239, 93, 258, 94, 334, 96, 95, 335], [3, 217, 4, 218, 5, 219, 6, 220, 40, 221, 41, 222, 42, 223, 224, 44, 260, 43, 45, 261, 69, 262, 110, 343, 151, 344, 172, 345, 173, 346, 347, 201, 207, 174, 349, 348, 208, 350, 209, 351, 210, 352, 211, 353, 212, 354, 213, 355, 214, 215, 358, 216, 356], [7, 136, 8, 205, 235, 10, 240, 9, 11, 280, 71, 74, 68, 359, 282, 111, 360, 112, 113, 357, 362, 361, 363, 130], [12, 147, 152, 14, 153, 15, 13, 154, 16, 156, 84, 155, 17, 157, 158, 87, 206, 85, 115, 236, 123, 333, 146], [18, 266, 19, 267, 20, 21, 269, 22, 268, 270, 39, 271, 99, 272, 105, 273, 197, 274, 198, 275, 199, 276, 200, 294, 201, 312, 202, 319, 204, 321, 217, 203, 320, 218, 322, 326, 219, 220, 328, 221, 327, 329, 222, 334, 223, 224, 351, 225, 335, 352, 265, 355], [23, 230, 24, 231, 25, 26, 233, 72, 232, 263, 75, 265, 76, 77, 267, 78, 266, 79, 269, 268, 80, 270, 81, 271, 82, 272, 83, 273, 101, 274, 117, 275, 124, 276, 125, 283, 284, 126, 129, 286, 141, 287, 150, 288, 181, 289, 185, 186, 291, 192, 290, 292, 193, 293, 194, 294, 195, 295, 196, 198, 321, 200, 296, 225, 227, 322, 326, 228, 226, 229, 323, 327, 324], [27, 168, 28, 169, 197, 250, 86, 29, 251, 104, 252, 116, 30, 254, 128, 255, 148, 149, 257, 259, 256, 159, 160, 281, 161, 298, 162, 299, 164, 325, 165, 328, 166, 329, 167], [31, 304, 33, 306, 34, 32, 305, 307, 102, 308, 309, 135, 189, 120, 190, 310, 312, 191, 234, 300, 311, 313, 315, 317, 301, 302, 314, 303, 318, 316], [35, 278, 36, 279, 37, 331, 38, 332], [106, 245, 108, 246, 170, 247, 175, 249, 176, 171, 285, 177, 297, 178, 248, 330, 179, 336, 180, 337, 184, 338, 241, 339, 242, 244, 342, 341, 243, 340], [24, 248, 75, 253, 77, 255, 82, 80, 264, 103, 256, 265, 124, 268, 129, 269, 266, 126, 145, 270, 160, 271, 162, 272, 163, 273, 169, 274, 170, 275, 276, 175, 277, 171, 176, 287, 180, 294, 185, 297, 193, 322, 198, 326, 228, 330, 232, 338, 241, 340, 243, 341]];
 const rotate=[99, 319, 320];
