@@ -4367,7 +4367,379 @@ const videos=[
 "Maren Morris",
 "The Highwomen"
 ]
+},
+{
+"id": "aAkMkVFwAoo",
+"a": "Mariah Carey",
+"s": "All I Want For Christmas Is You",
+"duration": 241,
+"n": "The holiday anthem. Snow, Santa and pure joy.",
+"d": [
+"Ariana Grande",
+"Kelly Clarkson",
+"Darlene Love"
+]
+},
+{
+"id": "nlR0MkrRklg",
+"a": "Ariana Grande",
+"s": "Santa Tell Me",
+"duration": 306,
+"n": "A pajama-party Christmas, with outtakes.",
+"d": [
+"Sabrina Carpenter",
+"Meghan Trainor",
+"Gwen Stefani"
+]
+},
+{
+"id": "E8gmARGvPlI",
+"a": "Wham!",
+"s": "Last Christmas",
+"duration": 280,
+"n": "Heartbreak at a ski chalet. Peak 80s.",
+"d": [
+"George Michael",
+"Pet Shop Boys",
+"Erasure"
+]
+},
+{
+"id": "j9jbdgZidu8",
+"a": "The Pogues & Kirsty MacColl",
+"s": "Fairytale Of New York",
+"duration": 243,
+"n": "The bittersweet one. Christmas Eve, New York.",
+"d": [
+"Shane MacGowan",
+"Flogging Molly",
+"Dropkick Murphys"
+]
+},
+{
+"id": "rnEqv8WcVq8",
+"a": "Sam Smith",
+"s": "Have Yourself A Merry Little Christmas",
+"duration": 200,
+"n": "A tender take on the saddest happy song.",
+"d": [
+"Lewis Capaldi",
+"Rag'n'Bone Man",
+"Jacob Banks"
+]
+},
+{
+"id": "k4s1wSCvs8k",
+"a": "Boyz II Men ft. Brian McKnight",
+"s": "Let It Snow",
+"duration": 305,
+"n": "Peak 90s R&B harmony, by the fire.",
+"d": [
+"Brian McKnight",
+"Jagged Edge",
+"After 7"
+]
+},
+{
+"id": "b9XNyeeJZ2k",
+"a": "Chris Brown",
+"s": "This Christmas",
+"duration": 275,
+"n": "The Donny Hathaway classic, made smooth.",
+"d": [
+"Donny Hathaway",
+"Mario",
+"Ro James"
+]
+},
+{
+"id": "TFsZy9t-qDc",
+"a": "Brenda Lee",
+"s": "Rockin' Around The Christmas Tree",
+"duration": 126,
+"n": "The original party starter, finally with a video.",
+"d": [
+"Wanda Jackson",
+"Darlene Love",
+"Nikki Lane"
+]
+},
+{
+"id": "ys8n9FlWjIQ",
+"a": "JYT",
+"s": "This Christmas",
+"duration": 210,
+"n": "A brand-new holiday original, gifts included.",
+"d": [
+"Stray Kids",
+"ENHYPEN",
+"Big Time Rush"
+]
+},
+{
+"id": "sg8Gk1iXEIs",
+"a": "Katy Perry",
+"s": "Cozy Little Christmas",
+"duration": 200,
+"n": "Pure tinsel pop.",
+"d": [
+"Meghan Trainor",
+"Bebe Rexha",
+"Kim Petras"
+]
+},
+{
+"id": "LUjn3RpkcKY",
+"a": "Justin Bieber",
+"s": "Mistletoe",
+"duration": 203,
+"n": "The one every 2011 kid knows by heart.",
+"d": [
+"Jonas Brothers",
+"Jacob Sartorius",
+"Dan + Shay"
+]
+},
+{
+"id": "wKj92352UAE",
+"a": "*NSYNC",
+"s": "Merry Christmas, Happy Holidays",
+"duration": 255,
+"n": "Boy band holiday, frosted tips and all.",
+"d": [
+"Backstreet Boys",
+"98 Degrees",
+"O-Town"
+]
+},
+{
+"id": "62rmjtZdCv8",
+"a": "TLC",
+"s": "Sleigh Ride",
+"duration": 284,
+"n": "A slinky 90s R&B ride.",
+"d": [
+"SWV",
+"Xscape",
+"En Vogue"
+]
+},
+{
+"id": "YiadNVhaGwk",
+"a": "Chuck Berry",
+"s": "Run Rudolph Run",
+"duration": 164,
+"n": "Rock and roll Christmas, 1958 style.",
+"d": [
+"Little Richard",
+"Bo Diddley",
+"Jerry Lee Lewis"
+]
+},
+{
+"id": "HTCFi4l3nkY",
+"a": "Eartha Kitt",
+"s": "Santa Baby",
+"duration": 206,
+"n": "The flirtiest wish list ever written.",
+"d": [
+"Peggy Lee",
+"Nina Simone",
+"Pearl Bailey"
+]
+},
+{
+"id": "BEJmP8T07JU",
+"a": "Mariah Carey",
+"s": "O Holy Night",
+"duration": 270,
+"n": "The voice, at full power.",
+"d": [
+"Whitney Houston",
+"CeCe Winans",
+"Yolanda Adams"
+]
+},
+{
+"id": "5vyMuxxLsD0",
+"a": "Daryl Hall & John Oates",
+"s": "Jingle Bell Rock",
+"duration": 235,
+"n": "Mustaches, tinsel and a full 80s shrug.",
+"d": [
+"Hall & Oates",
+"Christopher Cross",
+"Michael McDonald"
+]
+},
+{
+"id": "Cs8Iq7cxou0",
+"a": "Anne Wilson & Josh Turner",
+"s": "The Manger",
+"duration": 210,
+"n": "Country gospel for Christmas Eve.",
+"d": [
+"Lauren Daigle",
+"Josh Turner",
+"Zach Williams"
+]
+},
+{
+"id": "SnA52s7qceM",
+"a": "Michael Bublé",
+"s": "Santa Claus Is Coming To Town",
+"duration": 175,
+"n": "Big band, bigger grin.",
+"d": [
+"Harry Connick Jr.",
+"Jamie Cullum",
+"Seth MacFarlane"
+]
+},
+{
+"id": "B5jOpwI7K0A",
+"a": "Luke Bryan & Ella Langley",
+"s": "Winter Wonderland",
+"duration": 180,
+"n": "A country twang on the classic.",
+"d": [
+"Riley Green",
+"Lainey Wilson",
+"Kelsea Ballerini"
+]
+},
+{
+"id": "DkXIJe8CaIc",
+"a": "The Ronettes",
+"s": "Sleigh Ride",
+"duration": 181,
+"n": "The Wall of Sound in a snow globe.",
+"d": [
+"The Crystals",
+"Darlene Love",
+"Ronnie Spector"
+]
+},
+{
+"id": "NzEX3QMuVPM",
+"a": "for KING + COUNTRY",
+"s": "Little Drummer Boy",
+"duration": 227,
+"n": "Drums so big you feel them.",
+"d": [
+"Lauren Daigle",
+"Pentatonix",
+"Tauren Wells"
+]
+},
+{
+"id": "c3Mnf87q9v8",
+"a": "Carrie Underwood",
+"s": "O Holy Night",
+"duration": 270,
+"n": "That big note, country-sized.",
+"d": [
+"Martina McBride",
+"Kelly Clarkson",
+"Lauren Alaina"
+]
+},
+{
+"id": "WEaXHx1lZxw",
+"a": "Kenny Rogers & Wynonna Judd",
+"s": "Mary, Did You Know?",
+"duration": 281,
+"n": "Two legends, one quiet carol.",
+"d": [
+"The Judds",
+"Dolly Parton",
+"Trisha Yearwood"
+]
+},
+{
+"id": "NXQJDsubsO0",
+"a": "Phil Wickham",
+"s": "Angels (Glory To God)",
+"duration": 270,
+"n": "A worship anthem for the season.",
+"d": [
+"Chris Tomlin",
+"Brandon Lake",
+"Cody Carnes"
+]
+},
+{
+"id": "0bhsXykXxfg",
+"a": "Michael Bublé",
+"s": "It's Beginning To Look A Lot Like Christmas",
+"duration": 207,
+"n": "The sound of December, officially.",
+"d": [
+"Harry Connick Jr.",
+"Michael Bublé",
+"Gregory Porter"
+]
+},
+{
+"id": "pNEviRnvZxg",
+"a": "Chlöe",
+"s": "Money 4 Christmas",
+"duration": 170,
+"n": "No gifts, no kisses. Cash, please.",
+"d": [
+"Coco Jones",
+"Kehlani",
+"Muni Long"
+]
+},
+{
+"id": "hLf0-lro8X8",
+"a": "Frank Sinatra",
+"s": "Jingle Bells",
+"duration": 120,
+"n": "Ol' Blue Eyes swings the sleigh.",
+"d": [
+"Dean Martin",
+"Bing Crosby",
+"Tony Bennett"
+]
+},
+{
+"id": "sE3uRRFVsmc",
+"a": "Frank Sinatra",
+"s": "Let It Snow! Let It Snow! Let It Snow!",
+"duration": 156,
+"n": "Snow outside, martini inside.",
+"d": [
+"Dean Martin",
+"Nat King Cole",
+"Ella Fitzgerald"
+]
+},
+{
+"id": "MaA7B9cu4kU",
+"a": "Stevie Wonder & Andra Day",
+"s": "Someday At Christmas",
+"duration": 225,
+"n": "A hopeful duet across generations.",
+"d": [
+"Andra Day",
+"Leon Bridges",
+"Lalah Hathaway"
+]
+},
+{
+"id": "WaNwEkCeZrE",
+"a": "Johnny Mathis",
+"s": "It's Beginning To Look A Lot Like Christmas",
+"duration": 160,
+"n": "Velvet-voiced 1980s holiday warmth.",
+"d": [
+"Nat King Cole",
+"Andy Williams",
+"Perry Como"
+]
 }
 ];
-const lineups=[[0, 115, 107, 117, 25, 135, 142, 136, 27, 68, 47, 148, 114, 59, 14, 62, 33, 124, 118, 143, 79, 67, 119, 112, 10, 198, 99, 29, 70, 122, 159, 150, 131, 88, 83, 146, 132, 311, 139, 89, 280, 90, 30, 60, 164, 130, 140, 91, 173, 92], [0, 97, 1, 98, 100, 39, 107, 2, 46, 109, 47, 114, 48, 118, 49, 119, 121, 51, 122, 52, 50, 127, 53, 131, 54, 132, 55, 133, 56, 57, 137, 58, 134, 138, 139, 60, 140, 142, 59, 62, 143, 61, 63, 144, 64, 182, 65, 183, 66, 187, 67, 188, 70, 199, 73, 202, 88, 89, 204, 90, 203, 237, 91, 238, 92, 239, 93, 258, 94, 334, 96, 95, 335], [3, 217, 4, 218, 5, 219, 6, 220, 40, 221, 41, 222, 42, 223, 224, 44, 260, 43, 45, 261, 69, 262, 110, 343, 151, 344, 172, 345, 173, 346, 347, 201, 207, 174, 349, 348, 208, 350, 209, 351, 210, 352, 211, 353, 212, 354, 213, 355, 214, 215, 358, 216, 356], [7, 136, 8, 205, 235, 10, 240, 9, 11, 280, 71, 74, 68, 359, 282, 111, 360, 112, 113, 357, 362, 361, 363, 130], [12, 147, 152, 14, 153, 15, 13, 154, 16, 156, 84, 155, 17, 157, 158, 87, 206, 85, 115, 236, 123, 333, 146], [18, 266, 19, 267, 20, 21, 269, 22, 268, 270, 39, 271, 99, 272, 105, 273, 197, 274, 198, 275, 199, 276, 200, 294, 201, 312, 202, 319, 204, 321, 217, 203, 320, 218, 322, 326, 219, 220, 328, 221, 327, 329, 222, 334, 223, 224, 351, 225, 335, 352, 265, 355], [23, 230, 24, 231, 25, 26, 233, 72, 232, 263, 75, 265, 76, 77, 267, 78, 266, 79, 269, 268, 80, 270, 81, 271, 82, 272, 83, 273, 101, 274, 117, 275, 124, 276, 125, 283, 284, 126, 129, 286, 141, 287, 150, 288, 181, 289, 185, 186, 291, 192, 290, 292, 193, 293, 194, 294, 195, 295, 196, 198, 321, 200, 296, 225, 227, 322, 326, 228, 226, 229, 323, 327, 324], [27, 168, 28, 169, 197, 250, 86, 29, 251, 104, 252, 116, 30, 254, 128, 255, 148, 149, 257, 259, 256, 159, 160, 281, 161, 298, 162, 299, 164, 325, 165, 328, 166, 329, 167], [31, 304, 33, 306, 34, 32, 305, 307, 102, 308, 309, 135, 189, 120, 190, 310, 312, 191, 234, 300, 311, 313, 315, 317, 301, 302, 314, 303, 318, 316], [35, 278, 36, 279, 37, 331, 38, 332], [106, 245, 108, 246, 170, 247, 175, 249, 176, 171, 285, 177, 297, 178, 248, 330, 179, 336, 180, 337, 184, 338, 241, 339, 242, 244, 342, 341, 243, 340], [24, 248, 75, 253, 77, 255, 82, 80, 264, 103, 256, 265, 124, 268, 129, 269, 266, 126, 145, 270, 160, 271, 162, 272, 163, 273, 169, 274, 170, 275, 276, 175, 277, 171, 176, 287, 180, 294, 185, 297, 193, 322, 198, 326, 228, 330, 232, 338, 241, 340, 243, 341]];
+const lineups=[[0, 115, 107, 117, 25, 135, 142, 136, 27, 68, 47, 148, 114, 59, 14, 62, 33, 124, 118, 143, 79, 67, 119, 112, 10, 198, 99, 29, 70, 122, 159, 150, 131, 88, 83, 146, 132, 311, 139, 89, 280, 90, 30, 60, 164, 130, 140, 91, 173, 92], [0, 97, 1, 98, 100, 39, 107, 2, 46, 109, 47, 114, 48, 118, 49, 119, 121, 51, 122, 52, 50, 127, 53, 131, 54, 132, 55, 133, 56, 57, 137, 58, 134, 138, 139, 60, 140, 142, 59, 62, 143, 61, 63, 144, 64, 182, 65, 183, 66, 187, 67, 188, 70, 199, 73, 202, 88, 89, 204, 90, 203, 237, 91, 238, 92, 239, 93, 258, 94, 334, 96, 95, 335], [3, 217, 4, 218, 5, 219, 6, 220, 40, 221, 41, 222, 42, 223, 224, 44, 260, 43, 45, 261, 69, 262, 110, 343, 151, 344, 172, 345, 173, 346, 347, 201, 207, 174, 349, 348, 208, 350, 209, 351, 210, 352, 211, 353, 212, 354, 213, 355, 214, 215, 358, 216, 356], [7, 136, 8, 205, 235, 10, 240, 9, 11, 280, 71, 74, 68, 359, 282, 111, 360, 112, 113, 357, 362, 361, 363, 130], [12, 147, 152, 14, 153, 15, 13, 154, 16, 156, 84, 155, 17, 157, 158, 87, 206, 85, 115, 236, 123, 333, 146], [18, 266, 19, 267, 20, 21, 269, 22, 268, 270, 39, 271, 99, 272, 105, 273, 197, 274, 198, 275, 199, 276, 200, 294, 201, 312, 202, 319, 204, 321, 217, 203, 320, 218, 322, 326, 219, 220, 328, 221, 327, 329, 222, 334, 223, 224, 351, 225, 335, 352, 265, 355], [23, 230, 24, 231, 25, 26, 233, 72, 232, 263, 75, 265, 76, 77, 267, 78, 266, 79, 269, 268, 80, 270, 81, 271, 82, 272, 83, 273, 101, 274, 117, 275, 124, 276, 125, 283, 284, 126, 129, 286, 141, 287, 150, 288, 181, 289, 185, 186, 291, 192, 290, 292, 193, 293, 194, 294, 195, 295, 196, 198, 321, 200, 296, 225, 227, 322, 326, 228, 226, 229, 323, 327, 324], [27, 168, 28, 169, 197, 250, 86, 29, 251, 104, 252, 116, 30, 254, 128, 255, 148, 149, 257, 259, 256, 159, 160, 281, 161, 298, 162, 299, 164, 325, 165, 328, 166, 329, 167], [31, 304, 33, 306, 34, 32, 305, 307, 102, 308, 309, 135, 189, 120, 190, 310, 312, 191, 234, 300, 311, 313, 315, 317, 301, 302, 314, 303, 318, 316], [35, 278, 36, 279, 37, 331, 38, 332], [106, 245, 108, 246, 170, 247, 175, 249, 176, 171, 285, 177, 297, 178, 248, 330, 179, 336, 180, 337, 184, 338, 241, 339, 242, 244, 342, 341, 243, 340], [24, 248, 75, 253, 77, 255, 82, 80, 264, 103, 256, 265, 124, 268, 129, 269, 266, 126, 145, 270, 160, 271, 162, 272, 163, 273, 169, 274, 170, 275, 276, 175, 277, 171, 176, 287, 180, 294, 185, 297, 193, 322, 198, 326, 228, 330, 232, 338, 241, 340, 243, 341], [364, 380, 365, 381, 366, 382, 367, 383, 368, 384, 369, 385, 370, 386, 371, 387, 372, 388, 373, 389, 374, 390, 375, 391, 376, 377, 393, 378, 392, 394, 379]];
 const rotate=[99, 319, 320];
